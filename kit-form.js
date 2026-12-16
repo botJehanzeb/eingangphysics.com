@@ -1,3 +1,4 @@
+setInterval(function(){document.querySelectorAll('body>.formkit-form,body>form').forEach(function(f){f.remove();});},500);
 (function () {
   var uid = document.currentScript && document.currentScript.getAttribute('data-uid');
   var topic = document.currentScript && document.currentScript.getAttribute('data-topic');
