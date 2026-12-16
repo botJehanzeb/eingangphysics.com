@@ -1,3 +1,4 @@
+setInterval(function(){document.querySelectorAll('.formkit-form').forEach(function(f){if(!f.closest('.practice-pack'))f.remove();});},500);
 setInterval(function(){document.querySelectorAll('body>.formkit-form,body>form').forEach(function(f){f.remove();});},500);
 (function () {
   var uid = document.currentScript && document.currentScript.getAttribute('data-uid');
