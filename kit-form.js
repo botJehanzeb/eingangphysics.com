@@ -1,3 +1,4 @@
+var s2=document.createElement('style');s2.textContent='.practice-pack .formkit-header h2{font-size:26px!important;line-height:1.25!important}';document.head.appendChild(s2);
 setInterval(function(){document.querySelectorAll('.formkit-form').forEach(function(f){if(!f.closest('.practice-pack'))f.remove();});},500);
 setInterval(function(){document.querySelectorAll('body>.formkit-form,body>form').forEach(function(f){f.remove();});},500);
 (function () {
