@@ -1,70 +1,80 @@
 <!doctype html>
 <html lang="en-GB">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Momentum and Impulse: F = Δp/Δt and 2D Collisions | Eingang Physics</title>
 <meta name="description" content="Momentum and impulse for Edexcel IAL Physics Unit 4 (WPH14): Newton's second law as F = Δp/Δt, impulse, conservation of momentum in two dimensions, elastic vs inelastic collisions and KE = p²/2m, with past-paper questions solved step by step.">
 <link rel="canonical" href="https://eingangphysics.com/momentum-and-impulse/">
+<link rel="stylesheet" href="../assets/site.css">
+<script defer src="../assets/site.js"></script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
 {"@type":"LearningResource","name":"Momentum and Impulse: F = Δp/Δt and 2D Collisions","description":"Newton's second law in momentum form, impulse, conservation of momentum resolved in x and y separately, the kinetic-energy test for elastic collisions, and KE = p²/2m — applied to Edexcel IAL WPH14 past-paper questions.","url":"https://eingangphysics.com/momentum-and-impulse/","educationalLevel":"A Level","author":{"@type":"Person","name":"Jehanzeb Waqar"},"provider":{"@type":"Organization","name":"Eingang Physics","url":"https://eingangphysics.com"}},
 {"@type":"VideoObject","name":"Momentum and Impulse | Edexcel IAL Physics Unit 4 (WPH14) | Further Mechanics","description":"Momentum and impulse for Edexcel IAL Physics Unit 4 (WPH14), Further Mechanics: F = Δp/Δt, impulse, conservation of momentum in two dimensions, and elastic vs inelastic collisions, with past paper questions solved step by step.","thumbnailUrl":"https://i.ytimg.com/vi/VIsxcSB7GCE/hqdefault.jpg","uploadDate":"2025-08-15","duration":"PT27M52S","embedUrl":"https://www.youtube.com/embed/VIsxcSB7GCE","url":"https://www.youtube.com/watch?v=VIsxcSB7GCE"}]}
 </script>
-<style>
-body{font-family:Georgia,'Times New Roman',serif;color:#1c2430;background:#fbfaf7;margin:0;line-height:1.65}
-main{max-width:760px;margin:0 auto;padding:40px 22px 64px}
-.kicker{letter-spacing:.14em;text-transform:uppercase;font-size:12px;color:#8a6d2f}
-h1{font-size:40px;line-height:1.15;margin:10px 0 14px}
-h2{font-size:26px;margin:38px 0 10px}
-.lede{font-size:19px;color:#3d4756}
-.watch{display:inline-block;background:#16283f;color:#fff;text-decoration:none;padding:13px 20px;border-radius:10px;margin:14px 0 6px}
-.formula{background:#fff;border:1px solid #e4ddcd;border-left:4px solid #b48a2e;padding:16px 20px;border-radius:8px;font-size:18px}
-.note{color:#5a6472;font-size:15px}
-li{margin:7px 0}
-figure{margin:18px 0;text-align:center}
-figcaption{color:#5a6472;font-size:14px}
-figure img{max-width:100%;height:auto;display:block;margin:0 auto 10px;background:#fff}
-footer{border-top:1px solid #e4ddcd;margin-top:48px;padding-top:18px;color:#5a6472}
-a{color:#16283f}
-</style>
 </head>
 <body>
-<main>
-<p class="kicker">Eingang Physics · Edexcel IAL Unit 4 (WPH14)</p>
+<header><div class="wrap nav">
+<a class="logo" href="../">Eingang<span>Physics</span></a>
+<nav aria-label="Main">
+<span class="mega"><a href="../#library" aria-haspopup="true">Units ▾</a>
+<span class="mega-panel">
+<span><h4>AS · Year 1</h4><a href="../#unit-wph11">WPH11 · Mechanics &amp; Materials</a><a href="../#unit-wph12">WPH12 · Waves &amp; Electricity</a></span>
+<span><h4>A2 · Year 2</h4><a href="../#unit-wph14">WPH14 · Further Mechanics &amp; Fields</a><a href="../#unit-wph15">WPH15 · Thermodynamics &amp; Space</a></span>
+<span><h4>Coming soon</h4><a href="../#about">AP Physics</a><a href="../#about">IB Physics</a></span>
+<span><h4>Library</h4><a href="../#library">All topics</a><a href="../practice-packs/">Free practice packs</a></span>
+</span></span>
+<a href="../#library">Topics</a><a href="../#how">How it works</a><a href="../#about">About</a>
+</nav>
+<span class="spacer"></span>
+<label class="searchbox">⌕ <input type="search" placeholder="Search topics" aria-label="Search topics"></label>
+<a class="btn" href="../practice-packs/">Free practice packs</a>
+<button class="burger" aria-label="Menu">☰</button>
+</div></header>
+<main class="wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../">Home</a> › <a href="../#unit-wph14">Unit 4 · WPH14</a> › <strong aria-current="page">Momentum and Impulse</strong></nav>
+<section class="topic-hero">
+<div class="badges"><span class="badge">WPH14 · Further Mechanics</span><span class="badge">6 questions</span><span class="badge">Video 27:52</span><span class="badge">Free PDF pack</span></div>
 <h1>Momentum and Impulse</h1>
-<p class="lede">One chapter, one organising idea: force is the rate of change of momentum. From that single line come impulse, conservation of momentum in two dimensions, and the kinetic-energy test that decides whether a collision is elastic.</p>
-<a class="watch" href="https://www.youtube.com/watch?v=VIsxcSB7GCE">▶ Watch the full video lesson (27:52)</a>
-<p class="note">“Momentum and Impulse | Edexcel IAL Physics Unit 4 (WPH14) | Further Mechanics” on the Eingang Physics YouTube channel. Timestamps below jump to each section and question.</p>
-
-<h2>Newton's second law and momentum <span class="note">(<a href="https://www.youtube.com/watch?v=VIsxcSB7GCE&t=101s">1:41</a>)</span></h2>
+<p class="lede" style="margin:0">One chapter, one organising idea: force is the rate of change of momentum. From that single line come impulse, conservation of momentum in two dimensions, and the kinetic-energy test that decides whether a collision is elastic.</p>
+<p class="meta"><span>By <b>Jehanzeb Waqar</b></span><span>MSc Experimental Particle Physics at TU Dresden</span><span>Updated 16 Dec 2026</span><span>Sources checked against mark schemes</span></p>
+</section>
+<div class="video">
+<img src="https://i.ytimg.com/vi/VIsxcSB7GCE/maxresdefault.jpg" alt="Momentum and Impulse video lesson thumbnail" loading="lazy" onerror="this.src='https://i.ytimg.com/vi/VIsxcSB7GCE/hqdefault.jpg'">
+<button data-yt="VIsxcSB7GCE" aria-label="Play video lesson"><span class="play">▶</span><span class="dur">27:52</span></button>
+</div>
+<nav class="chapters" aria-label="Video chapters"><a href="https://www.youtube.com/watch?v=VIsxcSB7GCE&t=101s">1:41 Newton&#x27;s second law and momentum</a><a href="https://www.youtube.com/watch?v=VIsxcSB7GCE&t=189s">3:09 Q1 · Average force on the wall</a><a href="https://www.youtube.com/watch?v=VIsxcSB7GCE&t=397s">6:37 Impulse vs change in momentum</a><a href="https://www.youtube.com/watch?v=VIsxcSB7GCE&t=487s">8:07 Q2 · Drag force on a car</a><a href="https://www.youtube.com/watch?v=VIsxcSB7GCE&t=520s">8:40 Conservation of momentum: x and y separate</a><a href="https://www.youtube.com/watch?v=VIsxcSB7GCE&t=586s">9:46 Q3 · Two curling stones collide</a><a href="https://www.youtube.com/watch?v=VIsxcSB7GCE&t=949s">15:49 Q4 · Proton and alpha particle in 2D</a><a href="https://www.youtube.com/watch?v=VIsxcSB7GCE&t=1262s">21:02 Was it elastic? Using KE = p²/2m</a><a href="https://www.youtube.com/watch?v=VIsxcSB7GCE&t=1513s">25:13 Q5 · Kinetic energy of a particle with mas</a></nav>
+<div class="layout" style="margin-top:36px">
+<aside class="rail left" aria-label="On this page"><h4>On this page</h4><a href="#newton-s-second-law-and-momentum">Newton&#x27;s second law and momentum</a><a href="#q1-average-force-on-the-wall">Q1 · Average force on the wall</a><a href="#impulse-vs-change-in-momentum">Impulse vs change in momentum</a><a href="#q2-drag-force-on-a-car">Q2 · Drag force on a car</a><a href="#conservation-of-momentum-x-and-y-separately">Conservation of momentum: x and y separately</a><a href="#q3-two-curling-stones-collide">Q3 · Two curling stones collide</a><a href="#q4-proton-and-alpha-particle-in-2d">Q4 · Proton and alpha particle in 2D</a><a href="#was-it-elastic-using-ke-p-2m">Was it elastic? Using KE = p²/2m</a><a href="#q5-kinetic-energy-of-a-particle-with-mass-m-2-and-momentum-2">Q5 · Kinetic energy of a particle with mass m/2 and momentum 2p</a><a href="#common-mistakes">Common mistakes</a><a href="#frequently-asked-questions">Frequently asked questions</a></aside>
+<article>
+<h2 id="newton-s-second-law-and-momentum">Newton's second law and momentum <span class="source">(<a href="https://www.youtube.com/watch?v=VIsxcSB7GCE&t=101s">1:41</a>)</span></h2>
 <p class="formula">F = Δp/Δt, &nbsp;with Δp = p<sub>final</sub> − p<sub>initial</sub><br>
-<span class="note">It comes from F = ma with a = Δv/Δt, so mΔv = Δp. Read it both ways: an external resultant force changes a system's momentum; with no external resultant force, Δp = 0 and momentum is conserved.</span></p>
+<span class="source">It comes from F = ma with a = Δv/Δt, so mΔv = Δp. Read it both ways: an external resultant force changes a system's momentum; with no external resultant force, Δp = 0 and momentum is conserved.</span></p>
 <p>Momentum is a vector. Before substituting anything, draw the picture and decide which direction is positive — Q1 is lost by students who plug in speeds and ignore the sign flip on a rebound.</p>
 
-<h2>Q1 · Average force on the wall <span class="note">(<a href="https://www.youtube.com/watch?v=VIsxcSB7GCE&t=189s">3:09</a>)</span></h2>
+<h2 id="q1-average-force-on-the-wall">Q1 · Average force on the wall <span class="source">(<a href="https://www.youtube.com/watch?v=VIsxcSB7GCE&t=189s">3:09</a>)</span></h2>
 <p>A ball of mass m travelling at speed u towards a wall collides at right angles and bounces off at speed v in the opposite direction. The collision takes time t. Which expression gives the average force <em>on the wall</em>: m(u+v)/t, m(u+v)/2t, m(u−v)/t or m(u−v)/2t?</p>
 <p>Take towards the wall as positive. The ball's momentum changes from +mu to −mv, so Δp = −mv − mu = −m(u+v), and the average force <em>on the ball</em> is −m(u+v)/t. The force on the wall is equal and opposite (Newton's third law), with magnitude</p>
 <p class="formula">F = <strong>m(u + v)/t</strong> — option <strong>A</strong></p>
 <p>Most students pick C, m(u−v)/t, by subtracting speeds. The video's elimination tip: any option with 2t in the denominator makes no sense here, so B and D go immediately, leaving a 50/50 between A and C even if you guess.</p>
-<p class="note">Source: Edexcel IAL Physics WPH14/01, January 2023, Question 9. Mark scheme: A.</p>
+<p class="source">Source: Edexcel IAL Physics WPH14/01, January 2023, Question 9. Mark scheme: A.</p>
 
-<h2>Impulse vs change in momentum <span class="note">(<a href="https://www.youtube.com/watch?v=VIsxcSB7GCE&t=397s">6:37</a>)</span></h2>
+<h2 id="impulse-vs-change-in-momentum">Impulse vs change in momentum <span class="source">(<a href="https://www.youtube.com/watch?v=VIsxcSB7GCE&t=397s">6:37</a>)</span></h2>
 <p>Multiply F = Δp/Δt by Δt and you get the impulse equation:</p>
 <p class="formula">impulse J = FΔt = Δp</p>
 <p>Impulse <em>is</em> the change in momentum — the FΔt form is what you use when a large force acts for a short time, like a bat hitting a ball, where the force peaks and falls and you work with its average value.</p>
 <p><strong>Unit question:</strong> which gives the <em>base</em> units of impulse — A kg m s<sup>−1</sup>, B kg m s<sup>−2</sup>, C N m or D N s? Impulse has the units of momentum, so the base units are <strong>kg m s<sup>−1</sup>, option A</strong>. N s is the same unit written in derived form, and N m is the joule. (The video says C; the description carries a correction — the answer is A.)</p>
-<p class="note">Source: Edexcel IAL Physics WPH14/01, June 2023, Question 4. Mark scheme: A.</p>
+<p class="source">Source: Edexcel IAL Physics WPH14/01, June 2023, Question 4. Mark scheme: A.</p>
 
-<h2>Q2 · Drag force on a car <span class="note">(<a href="https://www.youtube.com/watch?v=VIsxcSB7GCE&t=487s">8:07</a>)</span></h2>
+<h2 id="q2-drag-force-on-a-car">Q2 · Drag force on a car <span class="source">(<a href="https://www.youtube.com/watch?v=VIsxcSB7GCE&t=487s">8:07</a>)</span></h2>
 <p>A car travels along a straight horizontal road. A drag force of 150 N acts for 15 s, slowing it down. What is the change in momentum due to the drag force?</p>
 <p class="formula">Δp = FΔt = 150 × 15 = <strong>2250 kg m s<sup>−1</sup></strong> — option <strong>C</strong></p>
-<p class="note">Source: Edexcel IAL Physics WPH14/01, October 2023, Question 2. Mark scheme: C.</p>
+<p class="source">Source: Edexcel IAL Physics WPH14/01, October 2023, Question 2. Mark scheme: C.</p>
 
-<h2>Conservation of momentum: x and y separately <span class="note">(<a href="https://www.youtube.com/watch?v=VIsxcSB7GCE&t=520s">8:40</a>)</span></h2>
+<h2 id="conservation-of-momentum-x-and-y-separately">Conservation of momentum: x and y separately <span class="source">(<a href="https://www.youtube.com/watch?v=VIsxcSB7GCE&t=520s">8:40</a>)</span></h2>
 <p>Momentum is a vector, so — exactly as with projectile motion — you apply conservation in the x-direction and the y-direction <em>separately</em> and never mix the two equations. Before writing anything, stop and ask which direction actually contains the unknown; often one equation is trivial and saves half the work, as in Q3.</p>
 
-<h2>Q3 · Two curling stones collide <span class="note">(<a href="https://www.youtube.com/watch?v=VIsxcSB7GCE&t=586s">9:46</a>)</span></h2>
+<h2 id="q3-two-curling-stones-collide">Q3 · Two curling stones collide <span class="source">(<a href="https://www.youtube.com/watch?v=VIsxcSB7GCE&t=586s">9:46</a>)</span></h2>
 <p>Each stone has mass 19.1 kg. One is slid at 1.70 m s<sup>−1</sup> towards a stationary stone. After the collision one stone moves at 0.87 m s<sup>−1</sup> at 50° to the original direction and the other at speed v at 30° on the other side. Show that v ≈ 1.3 m s<sup>−1</sup>, then deduce whether the collision was elastic.</p>
 <figure>
 <img src="diagrams/q3-curling-before.png" alt="Past-paper diagram, view from above: a curling stone moving at 1.70 metres per second towards a stationary stone" loading="lazy">
@@ -73,13 +83,13 @@ a{color:#16283f}
 </figure>
 <p>Initially there is no momentum in the y-direction, so the final y-components must cancel. With equal masses, m cancels:</p>
 <p class="formula">0 = m(0.87)sin 50° − mv sin 30° → v = 0.87 sin 50°/sin 30° ≈ <strong>1.3 m s<sup>−1</sup></strong></p>
-<p><strong>Elastic or inelastic?</strong> <span class="note">(<a href="https://www.youtube.com/watch?v=VIsxcSB7GCE&t=830s">13:50</a>)</span> The deciding factor is kinetic energy — a scalar, so no components and no signs:</p>
+<p><strong>Elastic or inelastic?</strong> <span class="source">(<a href="https://www.youtube.com/watch?v=VIsxcSB7GCE&t=830s">13:50</a>)</span> The deciding factor is kinetic energy — a scalar, so no components and no signs:</p>
 <p class="formula">KE<sub>initial</sub> = ½(19.1)(1.70)² ≈ 27.6 J<br>
 KE<sub>final</sub> = ½(19.1)(0.87² + 1.33²) ≈ 24.1 J</p>
 <p>Kinetic energy is not conserved, so the collision is <strong>inelastic</strong>.</p>
-<p class="note">Source: Edexcel IAL Physics WPH14/01, October 2023, Question 19. Mark scheme: v = 1.33 m s<sup>−1</sup> from y-components (1.32 from x-components); KE 27.6 J → 24.1 J, inelastic.</p>
+<p class="source">Source: Edexcel IAL Physics WPH14/01, October 2023, Question 19. Mark scheme: v = 1.33 m s<sup>−1</sup> from y-components (1.32 from x-components); KE 27.6 J → 24.1 J, inelastic.</p>
 
-<h2>Q4 · Proton and alpha particle in 2D <span class="note">(<a href="https://www.youtube.com/watch?v=VIsxcSB7GCE&t=949s">15:49</a>)</span></h2>
+<h2 id="q4-proton-and-alpha-particle-in-2d">Q4 · Proton and alpha particle in 2D <span class="source">(<a href="https://www.youtube.com/watch?v=VIsxcSB7GCE&t=949s">15:49</a>)</span></h2>
 <p>In the 1930s, scientists investigated collisions of alpha particles with protons to determine whether the collisions were elastic. An alpha particle with momentum 1.26 × 10<sup>−19</sup> N s collides with a stationary proton. Afterwards the alpha particle has momentum 8.06 × 10<sup>−20</sup> N s at 10.2° to its original direction, and the proton moves off at angle θ on the other side. Show the proton's momentum is about 5 × 10<sup>−20</sup> N s at θ ≈ 20°.</p>
 <figure>
 <img src="diagrams/q4-alpha-proton-before.png" alt="Past-paper diagram before the collision: an alpha particle moving towards a stationary proton, alpha momentum 1.26 times 10 to the minus 19 newton seconds" loading="lazy">
@@ -91,22 +101,22 @@ KE<sub>final</sub> = ½(19.1)(0.87² + 1.33²) ≈ 24.1 J</p>
 x: &nbsp;p<sub>p</sub> cos θ = 1.26 × 10<sup>−19</sup> − (8.06 × 10<sup>−20</sup>) cos 10.2° = 4.67 × 10<sup>−20</sup> N s<br>
 tan θ = 1.43/4.67 → θ ≈ <strong>17°</strong> (≈ 20° as required); &nbsp;p<sub>p</sub> = √(4.67² + 1.43²) × 10<sup>−20</sup> ≈ <strong>4.9 × 10<sup>−20</sup> N s</strong></p>
 
-<h2>Was it elastic? Using KE = p²/2m <span class="note">(<a href="https://www.youtube.com/watch?v=VIsxcSB7GCE&t=1262s">21:02</a>)</span></h2>
+<h2 id="was-it-elastic-using-ke-p-2m">Was it elastic? Using KE = p²/2m <span class="source">(<a href="https://www.youtube.com/watch?v=VIsxcSB7GCE&t=1262s">21:02</a>)</span></h2>
 <p>You are given momenta, not speeds, so ½mv² is awkward. Substitute v = p/m to get the energy–momentum relation:</p>
 <p class="formula">KE = ½mv² = <strong>p²/2m</strong><br>
-<span class="note">With mass of alpha particle 6.64 × 10<sup>−27</sup> kg and proton 1.67 × 10<sup>−27</sup> kg:</span><br>
+<span class="source">With mass of alpha particle 6.64 × 10<sup>−27</sup> kg and proton 1.67 × 10<sup>−27</sup> kg:</span><br>
 KE<sub>initial</sub> = (1.26 × 10<sup>−19</sup>)²/(2 × 6.64 × 10<sup>−27</sup>) ≈ 1.20 × 10<sup>−12</sup> J<br>
 KE<sub>final</sub> ≈ 4.89 × 10<sup>−13</sup> J (alpha) + 7.13 × 10<sup>−13</sup> J (proton) ≈ 1.20 × 10<sup>−12</sup> J</p>
 <p>Total kinetic energy is conserved (within rounding), so the collision <strong>was elastic</strong>.</p>
-<p class="note">Source: Edexcel IAL Physics WPH14/01, June 2023, Question 14. Mark scheme: θ = 17.0°, proton momentum 4.9 × 10<sup>−20</sup> N s; KE before = KE after ≈ 1.20 × 10<sup>−12</sup> J, elastic.</p>
+<p class="source">Source: Edexcel IAL Physics WPH14/01, June 2023, Question 14. Mark scheme: θ = 17.0°, proton momentum 4.9 × 10<sup>−20</sup> N s; KE before = KE after ≈ 1.20 × 10<sup>−12</sup> J, elastic.</p>
 
-<h2>Q5 · Kinetic energy of a particle with mass m/2 and momentum 2p <span class="note">(<a href="https://www.youtube.com/watch?v=VIsxcSB7GCE&t=1513s">25:13</a>)</span></h2>
+<h2 id="q5-kinetic-energy-of-a-particle-with-mass-m-2-and-momentum-2">Q5 · Kinetic energy of a particle with mass m/2 and momentum 2p <span class="source">(<a href="https://www.youtube.com/watch?v=VIsxcSB7GCE&t=1513s">25:13</a>)</span></h2>
 <p>A non-relativistic particle of mass m has momentum p and kinetic energy E<sub>k</sub>. A second particle of mass m/2 has momentum 2p. Its kinetic energy is E<sub>k</sub>/2, E<sub>k</sub>, 2E<sub>k</sub> or 8E<sub>k</sub>?</p>
 <p class="formula">E<sub>k</sub>′ = (2p)²/(2 · m/2) = 8 · p²/2m = <strong>8E<sub>k</sub></strong> — option <strong>D</strong></p>
 <p>Keep p²/2m intact as a block while you simplify, as the video does, and the factor of 8 falls out: doubling p quadruples KE, halving m doubles it again.</p>
-<p class="note">Source: Edexcel IAL Physics WPH14/01, January 2023, Question 8. Mark scheme: D.</p>
+<p class="source">Source: Edexcel IAL Physics WPH14/01, January 2023, Question 8. Mark scheme: D.</p>
 
-<h2>Common mistakes</h2>
+<h2 id="common-mistakes">Common mistakes</h2>
 <ul>
 <li>Subtracting speeds instead of signed momenta in a rebound (Q1): the change is m(u+v), not m(u−v).</li>
 <li>Confusing base and derived units: impulse in base units is kg m s<sup>−1</sup>; N s is equivalent but derived, and N m is energy.</li>
@@ -116,7 +126,7 @@ KE<sub>final</sub> ≈ 4.89 × 10<sup>−13</sup> J (alpha) + 7.13 × 10<sup>−
 <li>Forgetting to square p in KE = p²/2m proportion questions (Q5).</li>
 </ul>
 
-<h2>Frequently asked questions</h2>
+<h2 id="frequently-asked-questions">Frequently asked questions</h2>
 <p><strong>What is the difference between impulse and change in momentum?</strong><br>
 None numerically: impulse J = FΔt equals Δp. “Impulse” is the name used when you calculate the change from a force acting over a time, especially a short, large one.</p>
 <p><strong>When is momentum conserved?</strong><br>
@@ -126,17 +136,33 @@ Compare total kinetic energy before and after. Equal → elastic; less afterward
 <p><strong>Why resolve momentum but not kinetic energy?</strong><br>
 Momentum is a vector, so its x and y components are conserved independently. Kinetic energy is a scalar — direction does not enter ½mv² or p²/2m.</p>
 
-<h2>Keep going</h2>
-<ul>
-<li><a href="https://www.youtube.com/playlist?list=PLV7jC97llzPtw2iFBvZ0kxwdoQEDTj-IP">Edexcel IAL Physics Unit 4 (WPH14) playlist</a></li>
-<li><a href="/moments-and-torque">How to Solve A Level Moments and Torque Questions</a></li>
-<li><a href="/current-and-resistance">Current and Resistance</a></li>
-<li><a href="/capacitors">How to Solve A Level Capacitors Questions</a></li>
-<li><a href="/electric-fields">Electric Fields</a></li>
-</ul>
-<footer>Eingang Physics — Edexcel IAL A Level Physics, taught by Jehanzeb Waqar. <a href="/">Eingang Physics home</a></footer>
-</main>
-</body>
-</html>
 
-<script  src="/kit-form.js"  data-uid="a873f45a0d"  data-topic="Momentum  and  Impulse"></script>
+
+<section class="pack-cta" id="practice-pack" aria-label="Free Momentum and Impulse practice pack">
+<p class="eyebrow">Free practice pack</p>
+<h2>Get the Momentum and Impulse questions as a PDF</h2>
+<p>The questions used in this video, with the original diagrams, QR codes jumping to each video timestamp, and mark schemes. Enter your email, confirm your download, and the PDF is yours.</p>
+<script src="/kit-form.js" data-uid="a873f45a0d" data-topic="Momentum and Impulse"></script>
+<p class="consent">Email me the pack. Unsubscribe anytime.</p>
+</section>
+<nav class="prevnext" aria-label="More topics"><a href="../current-and-resistance/"><span>← Previous topic</span><b>Current and Resistance</b></a><a href="../capacitors/"><span>Next topic →</span><b>Capacitors</b></a></nav>
+</article>
+<aside class="rail right" aria-label="Practice pack and related topics">
+<div class="railcard">
+<h3>Free practice pack</h3>
+<p>All six questions with diagrams, QR video timestamps and mark schemes — PDF, free.</p>
+<p style="margin:0"><a class="btn" href="#practice-pack">Email me the pack</a></p>
+<p class="consent">One pack for this video. Confirm your download and the PDF is yours.</p>
+</div>
+<div class="railcard rel"><h3>Related topics</h3><a href="../moments-and-torque/">Moments and Torque<span>WPH11 · 1.3 · 5 past-paper questions</span></a><a href="../current-and-resistance/">Current and Resistance<span>WPH12 · Electricity · 1 question · 9 marks</span></a><a href="../capacitors/">Capacitors<span>WPH14 · Capacitors · 10 questions</span></a><a href="../electric-fields/">Electric Fields<span>WPH14 · Electric Fields · 13 parts · 58 marks</span></a></div>
+<div class="railcard"><h3>Key formulae</h3><p class="formula" style="margin:0">F = Δp/Δt<br>KE = p²/2m</p></div>
+</aside>
+</div>
+</main>
+<footer><div class="wrap foot">
+<div><h4>Eingang Physics</h4><a href="../">Home</a><a href="../#library">All topics</a><a href="../practice-packs/">Free practice packs</a><a href="../#about">About</a></div>
+<div><h4>Units</h4><a href="../#unit-wph11">WPH11</a><a href="../#unit-wph12">WPH12</a><a href="../#unit-wph14">WPH14</a><a href="../#unit-wph15">WPH15</a></div>
+<div><h4>Elsewhere</h4><a href="https://www.youtube.com/@eingang_physics">YouTube</a><a href="https://www.instagram.com/eingang_physics/">Instagram</a><a href="https://jehanzebwaqar.com">Research journal</a></div>
+<p style="flex-basis:100%">Diagrams credited to their original Pearson/Edexcel papers. Eingang Physics is not affiliated with Pearson.</p>
+</div></footer>
+</body></html>

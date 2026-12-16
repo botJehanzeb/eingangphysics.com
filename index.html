@@ -1,69 +1,157 @@
 <!doctype html>
 <html lang="en-GB">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Eingang Physics — Edexcel IAL A Level Physics Past Papers, Explained</title>
-<meta name="description" content="Edexcel IAL A Level Physics past-paper questions solved step by step by Jehanzeb Waqar: video lessons with written companion pages covering formulas, method, worked solutions and common mistakes.">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Eingang Physics — Past Paper Walkthroughs, Explained Properly</title>
+<meta name="description" content="Past paper walkthroughs: questions solved step by step by Jehanzeb Waqar: video lessons with written companion pages, real diagrams and free practice packs. Starting with Edexcel IAL A Level, expanding to AP and IB Physics.">
 <link rel="canonical" href="https://eingangphysics.com/">
-<script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[
-{"@type":"WebSite","name":"Eingang Physics","url":"https://eingangphysics.com","description":"Edexcel IAL A Level Physics past-paper questions solved step by step, with video lessons and written companion pages.","author":{"@type":"Person","name":"Jehanzeb Waqar","url":"https://jehanzebwaqar.com"}},
-{"@type":"Person","name":"Jehanzeb Waqar","url":"https://jehanzebwaqar.com","description":"MSc physics student working with ATLAS data at CERN, and online physics tutor."}]}
-</script>
-<style>
-body{font-family:Georgia,'Times New Roman',serif;color:#1c2430;background:#fbfaf7;margin:0;line-height:1.65}
-main{max-width:760px;margin:0 auto;padding:56px 22px 64px}
-.kicker{letter-spacing:.14em;text-transform:uppercase;font-size:12px;color:#8a6d2f}
-h1{font-size:44px;line-height:1.12;margin:10px 0 14px}
-h2{font-size:26px;margin:40px 0 10px}
-.lede{font-size:19px;color:#3d4756}
-.card{background:#fff;border:1px solid #e4ddcd;border-left:4px solid #b48a2e;border-radius:8px;padding:18px 20px;margin:18px 0}
-.card a{font-size:20px}
-a{color:#16283f}
-.note{color:#5a6472;font-size:15px}
-footer{border-top:1px solid #e4ddcd;margin-top:48px;padding-top:18px;color:#5a6472}
-</style>
+<link rel="stylesheet" href="assets/site.css">
+<script defer src="assets/site.js"></script>
 </head>
 <body>
+<header><div class="wrap nav">
+<a class="logo" href="./">Eingang<span>Physics</span></a>
+<nav aria-label="Main">
+<span class="mega"><a href="#library" aria-haspopup="true">Units ▾</a>
+<span class="mega-panel">
+<span><h4>AS · Year 1</h4><a href="#unit-wph11">WPH11 · Mechanics &amp; Materials</a><a href="#unit-wph12">WPH12 · Waves &amp; Electricity</a><a href="#library">WPH13 · Practical Skills I</a></span>
+<span><h4>A2 · Year 2</h4><a href="#unit-wph14">WPH14 · Further Mechanics &amp; Fields</a><a href="#unit-wph15">WPH15 · Thermodynamics, Radiation, Space</a><a href="#library">WPH16 · Practical Skills II</a></span>
+<span><h4>Coming soon</h4><a href="#about">AP Physics</a><a href="#about">IB Physics</a></span>
+<span><h4>Library</h4><a href="#library">All topics</a><a href="practice-packs/">Free practice packs</a><a href="https://www.youtube.com/@eingang_physics">YouTube channel</a></span>
+</span></span>
+<a href="#library">Topics</a><a href="#how">How it works</a><a href="#about">About</a>
+</nav>
+<span class="spacer"></span>
+<label class="searchbox">⌕ <input id="head-search" type="search" placeholder="Search topics" aria-label="Search topics"></label>
+<a class="btn" href="practice-packs/">Free practice packs</a>
+<button class="burger" aria-label="Menu">☰</button>
+</div></header>
+
 <main>
-<p class="kicker">Eingang Physics · Edexcel IAL A Level Physics</p>
-<h1>Past-paper physics, explained properly.</h1>
-<p class="lede">Video lessons solving Edexcel IAL A Level Physics past-paper questions — each with a written companion page: the formulas, the method, every question worked step by step, and the mistakes examiners actually catch.</p>
+<section class="hero"><div class="wrap">
+<p class="eyebrow">Physics, explained properly</p>
+<h1>Past paper walkthroughs,<br>worked question by question.</h1>
+<p class="lede">Every topic: watch the lesson, read the worked solutions with the real exam diagrams, then practise with that topic’s free PDF pack — one pack per video, containing the questions used in it. Organised by unit, free to use.</p>
+<form class="hero-search" role="search" onsubmit="return false">
+<label class="searchbox">⌕ <input id="hero-search" type="search" placeholder="Try “moments”, “capacitors”, “WPH14”…" aria-label="Search topics"></label>
+<a class="btn" href="#library">Browse topics</a>
+</form>
+<div class="chips" role="group" aria-label="Filter by unit">
+<button class="chip" data-unit="All" aria-pressed="true">All units</button>
+<button class="chip" data-unit="WPH11" aria-pressed="false">WPH11</button>
+<button class="chip" data-unit="WPH12" aria-pressed="false">WPH12</button>
+<button class="chip" data-unit="WPH14" aria-pressed="false">WPH14</button>
+<button class="chip" data-unit="WPH15" aria-pressed="false">WPH15</button>
+</div>
+<p class="proof" id="result-count">7 topics · 40+ past-paper questions solved · mark-scheme answers · free practice packs</p>
+</div></section>
 
-<h2>Start here</h2>
-<div class="card">
-<a href="/moments-and-torque">How to Solve A Level Moments and Torque Questions</a>
-<p>Equilibrium and vectors, then five hard questions: a toppling basketball post, a <em>T. rex</em> jaw, a plank, a bridge and lorry, and a shelf on two brackets. Unit 1 (WPH11), with the full 59:35 video lesson.</p>
+<div id="library">
+<section class="band" id="unit-wph11" data-shelf><div class="wrap">
+<div class="shelf-head"><h2>Unit 1 · WPH11</h2><span class="count">Mechanics &amp; materials</span></div>
+<p class="shelf-sub">Forces, motion, energy and materials — the foundation everything else stands on.</p>
+<div class="grid">
+<article class="card" data-topic="Moments and Torque WPH11" data-unit="WPH11" data-keywords="moment torque equilibrium pivot topple dinosaur jaw bridge plank shelf basketball">
+<a class="thumb" href="moments-and-torque/" aria-label="Open topic"><img src="img/moments.png" alt="T. rex jaw diagram from the Moments past-paper question" loading="lazy"></a>
+<span class="body"><span class="code">WPH11 · 1.3 · MOMENTS</span><h3>Moments &amp; Torque</h3>
+<p>Equilibrium and vectors, applied to five hard questions — basketball post, dinosaur jaw, bridge and lorry.</p>
+<span class="tags"><span class="tag">5 questions</span><span class="tag">Video 59:35</span><span class="tag">Free PDF</span></span>
+<span class="actions"><a href="moments-and-torque/">Watch · Read · Practise →</a><a class="pdf-link" href="moments-and-torque/#practice-pack">Free PDF ↓</a></span></span></article>
+</div></div></section>
+
+<section class="band alt" id="unit-wph12" data-shelf><div class="wrap">
+<div class="shelf-head"><h2>Unit 2 · WPH12</h2><span class="count">Waves &amp; electricity</span></div>
+<p class="shelf-sub">Circuits first: current, resistance, and how lamps really behave in series and parallel.</p>
+<div class="grid">
+<article class="card" data-topic="Current and Resistance WPH12" data-unit="WPH12" data-keywords="current resistance circuit lamp series parallel ohm voltage">
+<a class="thumb" href="current-and-resistance/" aria-label="Open topic"><img src="img/current.png" alt="Parallel lamps circuit diagram" loading="lazy"></a>
+<span class="body"><span class="code">WPH12 · ELECTRICITY</span><h3>Current &amp; Resistance</h3>
+<p>A 9-mark lamp-circuit question worked end to end: branch currents, p.d. and resistance.</p>
+<span class="tags"><span class="tag">1 question · 9 marks</span><span class="tag">Video 9:46</span><span class="tag">Free PDF</span></span>
+<span class="actions"><a href="current-and-resistance/">Watch · Read · Practise →</a><a class="pdf-link" href="current-and-resistance/#practice-pack">Free PDF ↓</a></span></span></article>
+</div></div></section>
+
+<section class="band" id="unit-wph14" data-shelf><div class="wrap">
+<div class="shelf-head"><h2>Unit 4 · WPH14</h2><span class="count">Further mechanics, fields &amp; particles</span></div>
+<p class="shelf-sub">Momentum, circular motion, electric fields and capacitors — the A2 core.</p>
+<div class="grid">
+<article class="card" data-topic="Momentum and Impulse WPH14" data-unit="WPH14" data-keywords="momentum impulse collision curling alpha proton force time">
+<a class="thumb" href="momentum-and-impulse/" aria-label="Open topic"><img src="img/momentum.png" alt="Curling stones collision diagram" loading="lazy"></a>
+<span class="body"><span class="code">WPH14 · FURTHER MECHANICS</span><h3>Momentum &amp; Impulse</h3>
+<p>F = Δp/Δt and 2D collisions, from curling stones to an alpha–proton scattering.</p>
+<span class="tags"><span class="tag">6 questions</span><span class="tag">Video 27:52</span><span class="tag">Free PDF</span></span>
+<span class="actions"><a href="momentum-and-impulse/">Watch · Read · Practise →</a><a class="pdf-link" href="momentum-and-impulse/#practice-pack">Free PDF ↓</a></span></span></article>
+
+<article class="card" data-topic="Capacitors WPH14" data-unit="WPH14" data-keywords="capacitor charge discharge time constant energy smoothing van de graaff">
+<a class="thumb" href="capacitors/" aria-label="Open topic"><img src="img/capacitors.png" alt="Capacitor circuit diagram" loading="lazy"></a>
+<span class="body"><span class="code">WPH14 · CAPACITORS</span><h3>Capacitors</h3>
+<p>Ten WPH14 questions: charging, discharging, time constants and energy stored.</p>
+<span class="tags"><span class="tag">10 questions</span><span class="tag">Video 1:19:46</span><span class="tag">Free PDF</span></span>
+<span class="actions"><a href="capacitors/">Watch · Read · Practise →</a><a class="pdf-link" href="capacitors/#practice-pack">Free PDF ↓</a></span></span></article>
+
+<article class="card" data-topic="Electric Fields WPH14" data-unit="WPH14" data-keywords="electric field coulomb potential equipotential charge balloons franklin bells">
+<a class="thumb" href="electric-fields/" aria-label="Open topic"><img src="img/electric.png" alt="Charged balloons electric field diagram" loading="lazy"></a>
+<span class="body"><span class="code">WPH14 · ELECTRIC FIELDS</span><h3>Electric Fields</h3>
+<p>Coulomb's law, potential and equipotentials across 13 question parts.</p>
+<span class="tags"><span class="tag">13 parts · 58 marks</span><span class="tag">Video 52:42</span><span class="tag">Free PDF</span></span>
+<span class="actions"><a href="electric-fields/">Watch · Read · Practise →</a><a class="pdf-link" href="electric-fields/#practice-pack">Free PDF ↓</a></span></span></article>
+
+<article class="card soon" data-topic="Circular Motion WPH14" data-unit="WPH14" data-keywords="circular motion centripetal conical pendulum roundabout">
+<a class="thumb" href="https://youtu.be/nB5LAnnZxXQ" aria-label="Open topic"><img src="img/circular.png" alt="Conical pendulum diagram" loading="lazy"></a>
+<span class="body"><span class="code">WPH14 · CIRCULAR MOTION</span><h3>Circular Motion</h3>
+<p>Video and practice pack ready; written companion page coming next.</p>
+<span class="tags"><span class="tag">7 questions · 30 marks</span><span class="tag">Free PDF</span><span class="tag">Page soon</span></span>
+<span class="actions"><a href="https://youtu.be/nB5LAnnZxXQ">Watch on YouTube →</a><a class="pdf-link" href="practice-packs/#circular-motion">Free PDF pack</a></span></span></article>
+</div></div></section>
+
+<section class="band alt" id="unit-wph15" data-shelf><div class="wrap">
+<div class="shelf-head"><h2>Unit 5 · WPH15</h2><span class="count">Thermodynamics, radiation &amp; space</span></div>
+<p class="shelf-sub">Magnetic fields and electromagnetic induction lead the way.</p>
+<div class="grid">
+<article class="card soon" data-topic="Magnetic Fields EM Induction WPH15" data-unit="WPH15" data-keywords="magnetic field induction flux generator emf coil">
+<a class="thumb" href="https://youtu.be/Srq6vOpQRhM" aria-label="Open topic"><img src="img/magnetic.png" alt="Wire in a U-magnet magnetic field diagram" loading="lazy"></a>
+<span class="body"><span class="code">WPH15 · MAGNETIC FIELDS</span><h3>Magnetic Fields &amp; EM Induction</h3>
+<p>Flux, generators and induced e.m.f. Video and pack ready; page coming next.</p>
+<span class="tags"><span class="tag">5 questions · 27 marks</span><span class="tag">Free PDF</span><span class="tag">Page soon</span></span>
+<span class="actions"><a href="https://youtu.be/Srq6vOpQRhM">Watch on YouTube →</a><a class="pdf-link" href="practice-packs/#magnetic-fields-em-induction">Free PDF pack</a></span></span></article>
+</div></div></section>
 </div>
 
-<div class="card">
-<a href="/current-and-resistance">How to Calculate Current and Resistance in Series and Parallel Circuits</a>
-<p>One structured circuit question worked in full: two lamps, a parallel branch and a resistor in the main line. AS electricity, with the 9:45 video lesson.</p>
+<section class="band" id="how"><div class="wrap">
+<div class="shelf-head"><h2>How it works</h2></div>
+<p class="shelf-sub">The same loop for every topic, designed for revision that sticks.</p>
+<div class="steps">
+<div class="step"><span class="n">01 · WATCH</span><h3>Learn the method</h3><p>Chaptered video lessons that start from the big ideas, then attack real past-paper questions.</p></div>
+<div class="step"><span class="n">02 · READ</span><h3>Check every step</h3><p>Written worked solutions with the original diagrams, sources and mark-scheme answers.</p></div>
+<div class="step"><span class="n">03 · PRACTISE</span><h3>Do it yourself</h3><p>Free PDF practice pack per topic, with QR codes jumping to the exact video timestamp.</p></div>
+</div></div></section>
+
+<section class="band alt" id="packs"><div class="wrap">
+<div class="pdfband">
+<div><p class="eyebrow">Free student practice packs</p>
+<h2>Questions, diagrams,<br>mark schemes. Free.</h2>
+<p>One pack per video, containing the questions used in that video — with diagrams, QR codes to each timestamp, and mark schemes. Pick a topic, enter your email on its page, and that pack is yours.</p></div>
+<div>
+<p><a class="btn" href="practice-packs/">Browse practice packs</a></p><p class="consent">Enter your email on the topic page, confirm your download, and the PDF is yours. Unsubscribe anytime.</p>
+</div></div></div></section>
+
+<section class="band" id="about"><div class="wrap">
+<div class="shelf-head"><h2>About me</h2></div>
+<p class="shelf-sub">Eingang Physics is Jehanzeb Waqar — MSc Experimental Particle Physics at TU Dresden, and an online physics tutor. Every question is traced to its original paper and checked against the mark scheme.</p>
+<div class="cred">
+<div><b>TU Dresden</b><span>MSc Experimental Particle Physics at TU Dresden</span></div>
+<div><b>879</b><span>YouTube subscribers learning physics</span></div>
+<div><b>15K+</b><span>views on the Moments &amp; Torque lesson</span></div>
+<div><b>100%</b><span>free — solutions never behind a paywall</span></div>
 </div>
-
-<div class="card">
-<a href="/momentum-and-impulse">Momentum and Impulse: F = Δp/Δt and 2D Collisions</a>
-<p>Impulse, force–time thinking and two-dimensional collisions: curling stones and an alpha particle scattering off a proton. Unit 4 (WPH14), with the 27:52 video lesson.</p>
-</div>
-
-<div class="card">
-<a href="/capacitors">How to Solve A Level Capacitors Questions</a>
-<p>A three-level mind map — Q = CV, stored energy, charging and discharging graphs, τ = RC — then ten past-paper questions. Unit 4 (WPH14), with the 1:19:46 video lesson.</p>
-</div>
-
-<div class="card">
-<a href="/electric-fields">Electric Fields: Coulomb's Law, Potential and Equipotentials</a>
-<p>Franklin's bells, a charged sphere between plates, balloons, equipotentials and field patterns — thirteen questions worked through. Unit 4 (WPH14), with the 52:42 video lesson.</p>
-</div>
-
-<h2>Watch</h2>
-<p>New lessons on the <a href="https://www.youtube.com/@eingang_physics">Eingang Physics YouTube channel</a>, and short physics posts on Instagram at <a href="https://www.instagram.com/eingang_physics/">@eingang_physics</a>.</p>
-
-<h2>About</h2>
-<p>Eingang Physics is taught by <a href="https://jehanzebwaqar.com">Jehanzeb Waqar</a>, a final-year MSc physics student whose thesis uses ATLAS data from CERN, and who tutors physics online. His research journal lives at <a href="https://jehanzebwaqar.com">jehanzebwaqar.com</a>.</p>
-
-<footer>Eingang Physics — Edexcel IAL A Level Physics, taught by Jehanzeb Waqar.</footer>
+<p style="margin-top:28px"><a href="https://www.youtube.com/@eingang_physics">YouTube →</a> &nbsp; <a href="https://www.instagram.com/eingang_physics/">Instagram →</a> &nbsp; <a href="https://jehanzebwaqar.com">jehanzebwaqar.com →</a></p>
+</div></section>
 </main>
-</body>
-</html>
+
+<footer><div class="wrap foot">
+<div><h4>Eingang Physics</h4><a href="#library">All topics</a><a href="practice-packs/">Free practice packs</a><a href="#about">About</a></div>
+<div><h4>Units</h4><a href="#unit-wph11">WPH11</a><a href="#unit-wph12">WPH12</a><a href="#unit-wph14">WPH14</a><a href="#unit-wph15">WPH15</a></div>
+<div><h4>Elsewhere</h4><a href="https://www.youtube.com/@eingang_physics">YouTube</a><a href="https://www.instagram.com/eingang_physics/">Instagram</a><a href="https://jehanzebwaqar.com">Research journal</a></div>
+<p style="flex-basis:100%">Diagrams credited to their original Pearson/Edexcel papers. Eingang Physics is not affiliated with Pearson.</p>
+</div></footer>
+</body></html>
