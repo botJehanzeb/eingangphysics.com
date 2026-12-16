@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How to Solve A Level Capacitors Questions | Eingang Physics</title>
 <meta name="description" content="Capacitors for Edexcel IAL Physics Unit 4 (WPH14): Q = CV, energy stored, charging and discharging, the RC time constant and ln graphs, then ten past-paper questions solved step by step, with original paper sources.">
-<link rel="canonical" href="https://eingangphysics.com/capacitors">
+<link rel="canonical" href="https://eingangphysics.com/capacitors/">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
-{"@type":"LearningResource","name":"How to Solve A Level Capacitors Questions","description":"A three-level mind map for capacitors — Q = CV and energy stored; charging and discharging equations for Q, I and V; linearising with natural logs and the RC time constant — applied to ten Edexcel IAL past-paper questions.","url":"https://eingangphysics.com/capacitors","educationalLevel":"A Level","author":{"@type":"Person","name":"Jehanzeb Waqar"},"provider":{"@type":"Organization","name":"Eingang Physics","url":"https://eingangphysics.com"}},
+{"@type":"LearningResource","name":"How to Solve A Level Capacitors Questions","description":"A three-level mind map for capacitors — Q = CV and energy stored; charging and discharging equations for Q, I and V; linearising with natural logs and the RC time constant — applied to ten Edexcel IAL past-paper questions.","url":"https://eingangphysics.com/capacitors/","educationalLevel":"A Level","author":{"@type":"Person","name":"Jehanzeb Waqar"},"provider":{"@type":"Organization","name":"Eingang Physics","url":"https://eingangphysics.com"}},
 {"@type":"VideoObject","name":"How to Solve A Level Capacitors Questions| Complete Guide with Past Paper Examples","description":"Capacitors for Edexcel IAL Physics Unit 4 (WPH14): a mind map of the equations, then ten past-paper questions solved step by step.","thumbnailUrl":"https://i.ytimg.com/vi/Ybhjo1Ei-pI/hqdefault.jpg","uploadDate":"2025-12-09","duration":"PT1H19M46S","embedUrl":"https://www.youtube.com/embed/Ybhjo1Ei-pI","url":"https://www.youtube.com/watch?v=Ybhjo1Ei-pI"}]}
 </script>
 <style>
@@ -25,6 +25,7 @@ h3{font-size:21px;margin:30px 0 8px}
 .flag{background:#fff8e6;border:1px solid #e4ddcd;padding:12px 16px;border-radius:8px;font-size:15px}
 li{margin:7px 0}
 figure{margin:18px 0;text-align:center}
+figure img{max-width:100%;height:auto;background:#fff;padding:8px;box-sizing:border-box;border:1px solid #e4ddcd;border-radius:8px}
 figcaption{color:#5a6472;font-size:14px}
 footer{border-top:1px solid #e4ddcd;margin-top:48px;padding-top:18px;color:#5a6472}
 a{color:#16283f}
@@ -81,31 +82,22 @@ a{color:#16283f}
 
 <h2>Q1 · Work done by the battery vs energy stored <span class="note">(<a href="https://www.youtube.com/watch?v=Ybhjo1Ei-pI&t=1945s">32:25</a>)</span></h2>
 <p>A battery of e.m.f. V charges an initially uncharged capacitor, transferring charge Q from one plate to the other; the final p.d. across the capacitor is V. Which pair — work done by battery, energy stored — is correct: (QV/2, QV/2), (QV/2, QV), (QV, QV/2) or (QV, QV)?</p>
+<figure>
+<img src="diagrams/q1-circuit.png" alt="Battery of e.m.f. V connected directly across a capacitor" loading="lazy">
+<figcaption>Battery charging a capacitor. Diagram © Pearson Education Ltd, Edexcel IAL Physics WPH14/01, October 2021, Question 7.</figcaption>
+</figure>
 <p>The ground-level puzzle resolves it. The battery does work <strong>QV</strong>, but the capacitor stores only <strong>½QV</strong>: the other half is dissipated as heat in the resistance of the circuit — the wires themselves have some, even though the diagram draws no resistor (with truly zero resistance the charging current would be infinite). So the answer is <strong>C</strong>, and the tempting “energy is conserved, so they must be equal” option A is the trap.</p>
 <p class="note">Source: Edexcel IAL Physics WPH14/01, October 2021, Question 7. Mark scheme: C.</p>
 
 <h2>Q2 · Circuit to charge and discharge a capacitor <span class="note">(<a href="https://www.youtube.com/watch?v=Ybhjo1Ei-pI&t=2057s">34:17</a>)</span></h2>
 <p>A capacitor in series with a resistor is charged from a 6.0 V battery of negligible internal resistance, then discharged through the resistor, with the p.d. across the capacitor measured throughout. (a) Complete the circuit. (b) The graph shows the capacitor p.d. rising to 6.0 V as it charges; sketch, on the same axes, the p.d. across the resistor.</p>
 <figure>
-<svg width="460" height="220" viewBox="0 0 460 220" role="img" aria-label="Two-way switch circuit for charging and discharging a capacitor, voltmeter across capacitor">
-<line x1="80" y1="50" x2="380" y2="50" stroke="#16283f" stroke-width="2"/>
-<line x1="80" y1="170" x2="380" y2="170" stroke="#16283f" stroke-width="2"/>
-<line x1="80" y1="50" x2="80" y2="170" stroke="#16283f" stroke-width="2"/>
-<rect x="150" y="38" width="60" height="24" fill="#fff" stroke="#16283f" stroke-width="2"/><text x="158" y="30" font-family="Georgia" font-size="14">resistor</text>
-<line x1="300" y1="50" x2="345" y2="82" stroke="#16283f" stroke-width="2"/>
-<circle cx="300" cy="50" r="4" fill="#16283f"/><circle cx="350" cy="95" r="4" fill="#16283f"/><circle cx="350" cy="140" r="4" fill="#16283f"/>
-<text x="358" y="98" font-family="Georgia" font-size="14">A (charge)</text>
-<text x="358" y="145" font-family="Georgia" font-size="14">B (discharge)</text>
-<line x1="350" y1="95" x2="350" y2="170" stroke="#16283f" stroke-width="2"/>
-<line x1="350" y1="140" x2="350" y2="170" stroke="#16283f" stroke-width="2"/>
-<line x1="230" y1="50" x2="230" y2="95" stroke="#16283f" stroke-width="2"/>
-<line x1="205" y1="95" x2="255" y2="95" stroke="#16283f" stroke-width="3"/>
-<line x1="205" y1="108" x2="255" y2="108" stroke="#16283f" stroke-width="3"/>
-<line x1="230" y1="108" x2="230" y2="170" stroke="#16283f" stroke-width="2"/>
-<text x="185" y="135" font-family="Georgia" font-size="14">capacitor</text>
-<text x="95" y="120" font-family="Georgia" font-size="14">6.0 V</text>
-</svg>
-<figcaption>Schematic redrawn from the video: a two-way switch selects the battery (charge) or a plain link (discharge through the resistor); a voltmeter or data logger goes across the capacitor.</figcaption>
+<img src="diagrams/q2-circuit-starter.png" alt="Capacitor in series with a resistor, the starting diagram to complete for charging and discharging while measuring the capacitor p.d." loading="lazy">
+<figcaption>The starting diagram to complete. Diagram © Pearson Education Ltd, Edexcel IAL Physics WPH14/01, June 2021, Question 17.</figcaption>
+</figure>
+<figure>
+<img src="diagrams/q2-charging-graph.png" alt="Graph of capacitor p.d. against time while charging from a 6.0 V battery, rising exponentially to 6.0 V over 30 seconds" loading="lazy">
+<figcaption>Capacitor p.d. while charging. Graph © Pearson Education Ltd, Edexcel IAL Physics WPH14/01, June 2021, Question 17.</figcaption>
 </figure>
 <p>(a) Battery, resistor and capacitor in series, a two-way switch so the capacitor can discharge through the resistor, and a voltmeter/data logger in parallel with the capacitor.</p>
 <p>(b) The resistor p.d. is V<sub>R</sub> = IR, and the charging current decays exponentially, so V<sub>R</sub> = V<sub>0</sub>e<sup>−t/RC</sup>: an exponential decay starting at 6.0 V, the mirror image of the charging curve, crossing it at 3.0 V.</p>
@@ -113,6 +105,10 @@ a{color:#16283f}
 
 <h2>Q3 · Show that V = V<sub>0</sub>(1 − e<sup>−t/RC</sup>), then find C from the graph <span class="note">(<a href="https://www.youtube.com/watch?v=Ybhjo1Ei-pI&t=2273s">37:53</a>)</span></h2>
 <p>Same investigation. Show the charging p.d. is V = V<sub>0</sub> − V<sub>0</sub>e<sup>−t/RC</sup>. Then, with R = 330 kΩ and capacitors of 10, 15, 47, 100 and 150 µF available, deduce which was used; calculate the charge and energy when fully charged.</p>
+<figure>
+<img src="diagrams/q3-charging-graph.png" alt="Graph of capacitor p.d. against time while charging from a 6.0 V battery, reaching 3.8 V at about 4.9 seconds" loading="lazy">
+<figcaption>Use the 63% point (3.8 V) on this graph. Graph © Pearson Education Ltd, Edexcel IAL Physics WPH14/01, June 2021, Question 17.</figcaption>
+</figure>
 <p>Start from the charge equation — no Kirchhoff loop or differential equation needed. Dividing Q = Q<sub>0</sub>(1 − e<sup>−t/RC</sup>) by C, and using Q<sub>0</sub>/C = V<sub>0</sub>, gives V = V<sub>0</sub>(1 − e<sup>−t/RC</sup>) directly.</p>
 <p>For the capacitance, resist the urge to linearise: use the 63% definition. 63% of 6.0 V is 3.8 V, reached at t ≈ 4.9 s on the graph, so τ = RC ≈ 4.9 s and</p>
 <p class="formula">C = τ/R = 4.9 / (330 × 10³) ≈ 1.5 × 10<sup>−5</sup> F → the <strong>15 µF</strong> capacitor<br>
@@ -121,6 +117,14 @@ Q<sub>0</sub> = CV = 15 × 10<sup>−6</sup> × 6.0 = <strong>9.0 × 10<sup>−5
 
 <h2>Q4 · Current–time graph: capacitance and charge <span class="note">(<a href="https://www.youtube.com/watch?v=Ybhjo1Ei-pI&t=2628s">43:48</a>)</span></h2>
 <p>A 5.0 V supply, 33 kΩ resistor, uncharged capacitor and two ammeters A<sub>1</sub> and A<sub>2</sub> are in series. The A<sub>1</sub> current–time graph starts at about 0.15 mA and decays to zero by 30 s. Check the initial current, describe A<sub>2</sub>, find the capacitance, the charge after 30 s and the maximum energy stored.</p>
+<figure>
+<img src="diagrams/q4-circuit.png" alt="5.0 V supply, switch, 33 kilo-ohm resistor, capacitor and ammeters A1 and A2 in series" loading="lazy">
+<figcaption>Series charging circuit. Diagram © Pearson Education Ltd, Edexcel IAL Physics WPH14/01, January 2022, Question 14.</figcaption>
+</figure>
+<figure>
+<img src="diagrams/q4-current-graph.png" alt="Current against time graph starting at about 0.15 milliamps and decaying exponentially to zero by 30 seconds" loading="lazy">
+<figcaption>Ammeter A1 current while charging. Graph © Pearson Education Ltd, Edexcel IAL Physics WPH14/01, January 2022, Question 14.</figcaption>
+</figure>
 <p>Initially the capacitor p.d. is zero, so all 5.0 V is across the resistor: I<sub>0</sub> = V/R = 5.0/33 000 ≈ <strong>0.15 mA</strong>, consistent with the graph. A<sub>2</sub> is in the same series loop, so it reads identically at every instant.</p>
 <p>For C, the subtlety: the capacitor is <em>charging</em>, but the <em>current</em> equation is a decay, so use 37%, not 63%. 37% of 0.15 mA is about 0.056 mA, reached at t ≈ 7.5 s, so τ ≈ 7.5 s and</p>
 <p class="formula">C = τ/R ≈ 7.5 / 33 000 ≈ <strong>2.3 × 10<sup>−4</sup> F</strong><br>
@@ -130,24 +134,8 @@ After 30 s the current is ~0, so the capacitor is fully charged at 5.0 V: Q = CV
 <h2>Q5 · Keeping the electronic controller powered <span class="note">(<a href="https://www.youtube.com/watch?v=Ybhjo1Ei-pI&t=2988s">49:48</a>)</span></h2>
 <p>A model train is powered through its rails (12 V); a capacitor in parallel with a 470 Ω resistor and the train's electronic controller keeps it running through brief losses of contact, represented by a switch. Explain how, calculate the time for the capacitor p.d. to fall to 4.0 V (C = 47 mF, controller resistance infinite), and sketch the resistor current when the switch is closed at t = 0 and opened at t = 20 s.</p>
 <figure>
-<svg width="460" height="200" viewBox="0 0 460 200" role="img" aria-label="Capacitor in parallel with resistor and controller, 12 V supply and switch">
-<line x1="70" y1="45" x2="390" y2="45" stroke="#16283f" stroke-width="2"/>
-<line x1="70" y1="155" x2="390" y2="155" stroke="#16283f" stroke-width="2"/>
-<line x1="70" y1="45" x2="70" y2="155" stroke="#16283f" stroke-width="2"/>
-<text x="78" y="105" font-family="Georgia" font-size="14">12 V</text>
-<line x1="150" y1="45" x2="185" y2="28" stroke="#16283f" stroke-width="2"/><text x="140" y="22" font-family="Georgia" font-size="14">switch</text>
-<line x1="230" y1="45" x2="230" y2="85" stroke="#16283f" stroke-width="2"/>
-<line x1="205" y1="85" x2="255" y2="85" stroke="#16283f" stroke-width="3"/>
-<line x1="205" y1="98" x2="255" y2="98" stroke="#16283f" stroke-width="3"/>
-<line x1="230" y1="98" x2="230" y2="155" stroke="#16283f" stroke-width="2"/>
-<text x="195" y="125" font-family="Georgia" font-size="14">47 mF</text>
-<rect x="310" y="70" width="26" height="60" fill="#fff" stroke="#16283f" stroke-width="2"/>
-<line x1="323" y1="45" x2="323" y2="70" stroke="#16283f" stroke-width="2"/>
-<line x1="323" y1="130" x2="323" y2="155" stroke="#16283f" stroke-width="2"/>
-<text x="300" y="150" font-family="Georgia" font-size="14">470 Ω</text>
-<text x="345" y="95" font-family="Georgia" font-size="14">to controller</text>
-</svg>
-<figcaption>Schematic redrawn from the video diagram.</figcaption>
+<img src="diagrams/q5-circuit.png" alt="12 V supply and switch in parallel with a capacitor and a resistor feeding an electronic controller" loading="lazy">
+<figcaption>Model-railway controller circuit. Diagram © Pearson Education Ltd, Edexcel IAL Physics WPH14/01, October 2021, Question 14.</figcaption>
 </figure>
 <p>With the switch closed the capacitor charges to 12 V. Open it, and the capacitor discharges through the resistor/controller, holding the p.d. up — but only briefly, since the discharge current decays exponentially and the stored energy is limited.</p>
 <p class="formula">V = V<sub>0</sub>e<sup>−t/RC</sup> → 4.0 = 12e<sup>−t/(470 × 0.047)</sup> → t = RC ln 3 ≈ <strong>24 s</strong></p>
@@ -156,22 +144,22 @@ After 30 s the current is ~0, so the capacitor is fully charged at 5.0 V: Q = CV
 
 <h2>Q6 · V–Q graph: area and gradient <span class="note">(<a href="https://www.youtube.com/watch?v=Ybhjo1Ei-pI&t=3263s">54:23</a>)</span></h2>
 <p>A charging capacitor gives a straight-line graph of p.d. against charge. Does the capacitance come from the area between the line and either axis, the gradient, or the inverse gradient?</p>
+<figure>
+<img src="diagrams/q6-vq-graph.png" alt="Straight-line graph of potential difference against charge for a charging capacitor" loading="lazy">
+<figcaption>P.d. against charge. Graph © Pearson Education Ltd, Edexcel IAL Physics WPH14/01, June 2025, Question 2.</figcaption>
+</figure>
 <p>Check units, as the video does: an area is ½QV — joules, the energy stored — so both area options are out. The gradient is ΔV/ΔQ, but C = Q/V, so capacitance is the <strong>inverse of the gradient</strong>: option <strong>D</strong>.</p>
 <p class="note">Source: Edexcel IAL Physics WPH14/01, June 2025, Question 2. Mark scheme: D (areas give energy; gradient gives 1/C).</p>
 
 <h2>Q7 · Power-supply output: resistor tolerance and energy <span class="note">(<a href="https://www.youtube.com/watch?v=Ybhjo1Ei-pI&t=3364s">56:04</a>)</span></h2>
 <p>A power supply output rises and falls between 0 and 5.0 V every 10 ms. Adding a 3.3 µF capacitor smooths it: the output now only sags from 5.0 V to about 3.5 V before the next rise. State the p.d. at the end of a discharge, test whether a 6.8 kΩ ±5% discharge resistor is consistent with the graph, find the energy change during discharge, and explain the effect of replacing the resistor with a low-resistance bulb.</p>
 <figure>
-<svg width="520" height="230" viewBox="0 0 520 230" role="img" aria-label="Smoothed power supply output sagging from 5 volts to 3.5 volts">
-<line x1="60" y1="190" x2="480" y2="190" stroke="#888"/><line x1="60" y1="190" x2="60" y2="30" stroke="#888"/>
-<path d="M60,190 C90,60 120,35 145,35 C170,35 195,120 215,190 C240,60 270,35 295,35 C320,35 345,120 365,190 C390,60 420,35 445,35" fill="none" stroke="#999" stroke-width="2"/>
-<path d="M60,95 L95,120 C115,60 130,35 145,35 L230,85 C250,55 275,35 295,35 L380,85 C400,55 425,35 445,35 L480,70" fill="none" stroke="#16283f" stroke-width="3"/>
-<text x="65" y="25" font-family="Georgia" font-size="15">p.d. / V (peak 5.0)</text>
-<text x="400" y="210" font-family="Georgia" font-size="14">time / ms</text>
-<text x="330" y="110" font-family="Georgia" font-size="14">with capacitor</text>
-<text x="330" y="150" font-family="Georgia" font-size="14">original output</text>
-</svg>
-<figcaption>Schematic redrawn from the video graph (not to scale): the capacitor holds the voltage up between peaks — smoothing.</figcaption>
+<img src="diagrams/q7-original-output-graph.png" alt="Original power-supply output: p.d. against time in milliseconds, rising to 5 V and falling to zero every 10 milliseconds" loading="lazy">
+<figcaption>Original (unsmoothed) output. Graph © Pearson Education Ltd, Edexcel IAL Physics WPH14/01, June 2025, Question 17.</figcaption>
+</figure>
+<figure>
+<img src="diagrams/q7-smoothed-output-graph.png" alt="Power-supply output with capacitor: bold line sags from 5.0 V to about 3.5 V between peaks, compared with the original output" loading="lazy">
+<figcaption>Output with capacitor (bold) against the original output. Graph © Pearson Education Ltd, Edexcel IAL Physics WPH14/01, June 2025, Question 17.</figcaption>
 </figure>
 <p>The capacitor cannot change its p.d. instantly; between peaks it discharges slowly through the resistor, so the output sags only to <strong>about 3.5–3.6 V</strong>.</p>
 <p>Tolerance first: ±5% of 6.8 kΩ is ±0.34 kΩ, so the true resistance should lie between 6.46 kΩ and 7.14 kΩ. From the graph, one discharge takes about 7.5 ms to fall from 5.0 V to about 3.55 V. Using ln V = ln V<sub>0</sub> − t/RC:</p>
@@ -188,6 +176,10 @@ After 30 s the current is ~0, so the capacitor is fully charged at 5.0 V: Q = CV
 
 <h2>Q9 · Van de Graaff sphere: charge and field <span class="note">(<a href="https://www.youtube.com/watch?v=Ybhjo1Ei-pI&t=4065s">1:07:45</a>)</span></h2>
 <p>An electric-fields question from the previous topic, included as a bridge: a Van de Graaff sphere of radius 22.5 cm has surface potential 1.75 × 10<sup>4</sup> V. Show its charge is about 4.4 × 10<sup>−7</sup> C, and find the field strength 32.5 cm from its centre, where a neon bulb just lights.</p>
+<figure>
+<img src="diagrams/q9-van-de-graaff.png" alt="Van de Graaff generator: conducting sphere on a support" loading="lazy">
+<figcaption>Van de Graaff generator. Diagram © Pearson Education Ltd, Edexcel IAL Physics WPH14/01, January 2025, Question 12.</figcaption>
+</figure>
 <p class="formula">V = Q/(4πε<sub>0</sub>r) → Q = 1.75 × 10<sup>4</sup> × 0.225 × 4π × 8.85 × 10<sup>−12</sup> ≈ <strong>4.38 × 10<sup>−7</sup> C</strong><br>
 E = Q/(4πε<sub>0</sub>r²) = 4.38 × 10<sup>−7</sup>/(4π × 8.85 × 10<sup>−12</sup> × 0.325²) ≈ <strong>3.7 × 10<sup>4</sup> V m<sup>−1</sup></strong></p>
 <p>Keep the powers straight, as the video stresses: potential goes as 1/r, field strength as 1/r², and convert centimetres to metres.</p>
@@ -196,29 +188,12 @@ E = Q/(4πε<sub>0</sub>r²) = 4.38 × 10<sup>−7</sup>/(4π × 8.85 × 10<sup>
 <h2>Q10 · Charging and discharging with a data logger <span class="note">(<a href="https://www.youtube.com/watch?v=Ybhjo1Ei-pI&t=4160s">1:09:20</a>)</span></h2>
 <p>An 8.0 V supply charges a 470 µF capacitor through a 125 kΩ resistor (switch at X); at Y it discharges through a second 125 kΩ resistor. Voltage sensors log the p.d. across capacitor and resistor. Explain and sketch the charging current, show the discharge time constant is about 60 s, find the p.d. remaining after 3 minutes at Y, find where the two logged lines cross on recharging, and compare the charge when a second identical capacitor is added in series.</p>
 <figure>
-<svg width="500" height="230" viewBox="0 0 500 230" role="img" aria-label="Data logger circuit: 8 volt supply, 125 kilo-ohm resistors, 470 microfarad capacitor, switch positions X and Y">
-<line x1="90" y1="45" x2="410" y2="45" stroke="#16283f" stroke-width="2"/>
-<line x1="90" y1="130" x2="330" y2="130" stroke="#16283f" stroke-width="2"/>
-<text x="225" y="35" font-family="Georgia" font-size="14">8.0 V</text>
-<rect x="78" y="70" width="24" height="50" fill="#fff" stroke="#16283f" stroke-width="2"/>
-<line x1="90" y1="45" x2="90" y2="70" stroke="#16283f" stroke-width="2"/><line x1="90" y1="120" x2="90" y2="130" stroke="#16283f" stroke-width="2"/>
-<text x="30" y="100" font-family="Georgia" font-size="14">125 kΩ</text>
-<line x1="210" y1="130" x2="210" y2="95" stroke="#16283f" stroke-width="2"/>
-<line x1="185" y1="95" x2="235" y2="95" stroke="#16283f" stroke-width="3"/>
-<line x1="185" y1="82" x2="235" y2="82" stroke="#16283f" stroke-width="3"/>
-<text x="175" y="155" font-family="Georgia" font-size="14">470 µF</text>
-<circle cx="390" cy="45" r="13" fill="#fff" stroke="#16283f" stroke-width="2"/><text x="384" y="50" font-family="Georgia" font-size="14">A</text>
-<line x1="410" y1="45" x2="410" y2="95" stroke="#16283f" stroke-width="2"/>
-<circle cx="410" cy="95" r="4" fill="#16283f"/><text x="420" y="98" font-family="Georgia" font-size="14">X</text>
-<circle cx="410" cy="140" r="4" fill="#16283f"/><text x="420" y="145" font-family="Georgia" font-size="14">Y</text>
-<line x1="330" y1="130" x2="385" y2="108" stroke="#16283f" stroke-width="2"/>
-<line x1="410" y1="140" x2="410" y2="195" stroke="#16283f" stroke-width="2"/>
-<line x1="90" y1="195" x2="410" y2="195" stroke="#16283f" stroke-width="2"/>
-<line x1="90" y1="130" x2="90" y2="195" stroke="#16283f" stroke-width="2"/>
-<rect x="220" y="183" width="60" height="24" fill="#fff" stroke="#16283f" stroke-width="2"/>
-<text x="222" y="220" font-family="Georgia" font-size="14">125 kΩ</text>
-</svg>
-<figcaption>Schematic redrawn from the video diagram: X charges through the left resistor, Y discharges through the bottom one; sensors log V<sub>C</sub> and V<sub>R</sub>.</figcaption>
+<img src="diagrams/q10-circuit.png" alt="Data-logger circuit: 8.0 V supply, ammeter, switch positions X and Y, 470 microfarad capacitor and two 125 kilo-ohm resistors with voltage sensors" loading="lazy">
+<figcaption>Charging (X) and discharging (Y) circuit. Diagram © Pearson Education Ltd, Edexcel IAL Physics WPH14/01, January 2025, Question 20.</figcaption>
+</figure>
+<figure>
+<img src="diagrams/q10-data-logger-graph.png" alt="Data-logger graph of p.d. against time: capacitor p.d. rising and resistor p.d. decaying, crossing each other" loading="lazy">
+<figcaption>Logged capacitor and resistor p.d. while recharging. Graph © Pearson Education Ltd, Edexcel IAL Physics WPH14/01, January 2025, Question 20.</figcaption>
 </figure>
 <p>Charging current: maximum at first, decaying exponentially to zero as the capacitor p.d. rises to 8.0 V and the resistor p.d. falls to zero. I<sub>0</sub> = V/R = 8.0/125 000 = <strong>0.064 mA</strong>, marked on the sketch at t = 0.</p>
 <p class="formula">τ = RC = 125 × 10³ × 470 × 10<sup>−6</sup> = <strong>58.8 s ≈ 60 s</strong><br>

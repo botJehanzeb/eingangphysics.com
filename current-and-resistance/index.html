@@ -24,6 +24,7 @@ h3{font-size:21px;margin:30px 0 8px}
 .note{color:#5a6472;font-size:15px}
 li{margin:7px 0}
 figure{margin:18px 0;text-align:center}
+figure img{max-width:100%;height:auto;background:#fff;border:1px solid #e4ddcd;border-radius:8px;padding:8px;box-sizing:border-box}
 figcaption{color:#5a6472;font-size:14px}
 footer{border-top:1px solid #e4ddcd;margin-top:48px;padding-top:18px;color:#5a6472}
 a{color:#16283f}
@@ -55,41 +56,8 @@ a{color:#16283f}
 </ul>
 <p>That is everything. Now the question: lamp A is rated at 12 V, 24 W. Lamp B is rated at 6 V, and at its rated voltage the current in it is 3.0 A. The lamps are connected as shown, with R<sub>1</sub> and R<sub>2</sub> chosen so that <em>both lamps operate at their rated voltage</em> — so the p.d. across A is exactly 12 V and across B exactly 6 V. The battery is 15 V.</p>
 <figure>
-<svg width="520" height="300" viewBox="0 0 520 300" role="img" aria-label="Circuit: 15 volt battery and resistor R1 in series with two parallel branches, lamp A, and lamp B in series with R2; voltmeter across the parallel branches">
-<line x1="90" y1="50" x2="430" y2="50" stroke="#16283f" stroke-width="2"/>
-<line x1="90" y1="230" x2="430" y2="230" stroke="#16283f" stroke-width="2"/>
-<line x1="90" y1="50" x2="90" y2="230" stroke="#16283f" stroke-width="2"/>
-<text x="215" y="38" font-family="Georgia" font-size="15">15 V battery</text>
-<line x1="230" y1="38" x2="230" y2="62" stroke="#16283f" stroke-width="3"/>
-<line x1="248" y1="44" x2="248" y2="56" stroke="#16283f" stroke-width="3"/>
-<rect x="415" y="80" width="30" height="60" fill="#fff" stroke="#16283f" stroke-width="2"/>
-<line x1="430" y1="50" x2="430" y2="80" stroke="#16283f" stroke-width="2"/>
-<line x1="430" y1="140" x2="430" y2="230" stroke="#16283f" stroke-width="2"/>
-<text x="452" y="115" font-family="Georgia" font-size="15">R₁</text>
-<line x1="90" y1="140" x2="430" y2="140" stroke="#16283f" stroke-width="2"/>
-<circle cx="240" cy="140" r="18" fill="#fff" stroke="#16283f" stroke-width="2"/>
-<line x1="227" y1="127" x2="253" y2="153" stroke="#16283f" stroke-width="2"/>
-<line x1="253" y1="127" x2="227" y2="153" stroke="#16283f" stroke-width="2"/>
-<text x="232" y="122" font-family="Georgia" font-size="15">lamp A</text>
-<line x1="90" y1="195" x2="430" y2="195" stroke="#16283f" stroke-width="2"/>
-<circle cx="200" cy="195" r="18" fill="#fff" stroke="#16283f" stroke-width="2"/>
-<line x1="187" y1="182" x2="213" y2="208" stroke="#16283f" stroke-width="2"/>
-<line x1="213" y1="182" x2="187" y2="208" stroke="#16283f" stroke-width="2"/>
-<text x="182" y="177" font-family="Georgia" font-size="15">lamp B</text>
-<rect x="290" y="180" width="60" height="30" fill="#fff" stroke="#16283f" stroke-width="2"/>
-<text x="305" y="172" font-family="Georgia" font-size="15">R₂</text>
-<circle cx="260" cy="262" r="16" fill="#fff" stroke="#16283f" stroke-width="2"/>
-<text x="253" y="268" font-family="Georgia" font-size="15">V</text>
-<line x1="90" y1="230" x2="90" y2="262" stroke="#16283f" stroke-width="2"/>
-<line x1="90" y1="262" x2="244" y2="262" stroke="#16283f" stroke-width="2"/>
-<line x1="276" y1="262" x2="430" y2="262" stroke="#16283f" stroke-width="2"/>
-<line x1="430" y1="230" x2="430" y2="262" stroke="#16283f" stroke-width="2"/>
-<text x="70" y="135" font-family="Georgia" font-size="14">A</text>
-<text x="438" y="135" font-family="Georgia" font-size="14">B</text>
-<text x="70" y="190" font-family="Georgia" font-size="14">C</text>
-<text x="438" y="190" font-family="Georgia" font-size="14">D</text>
-</svg>
-<figcaption>Schematic redrawn from the video: R₁ is in the main line; lamp A is in parallel with the series pair lamp B + R₂; the voltmeter sits across the parallel combination.</figcaption>
+<img src="diagrams/q1-circuit.png" alt="Original exam diagram: 15 volt battery and resistor R1 in series with two parallel branches, lamp A, and lamp B in series with R2; voltmeter across the parallel branches" loading="lazy">
+<figcaption>Diagram: Edexcel GCE AS Physics 6732/01 (PHY2) January 2008 Q3 (Pearson), via Eingang Physics practice set. R₁ is in the main line; lamp A is in parallel with the series pair lamp B + R₂; the voltmeter sits across the parallel combination.</figcaption>
 </figure>
 
 <h2>(a) Current in lamp A <span class="note">(<a href="https://www.youtube.com/watch?v=coi6l7riXS0&t=239s">3:59</a>)</span></h2>
@@ -113,7 +81,7 @@ a{color:#16283f}
 
 <h2>(b)(v) Resistance of R<sub>1</sub> <span class="note">(<a href="https://www.youtube.com/watch?v=coi6l7riXS0&t=555s">9:15</a>)</span></h2>
 <p class="formula">R<sub>1</sub> = V/I = 3.0/5.0 = <strong>0.60 Ω</strong></p>
-<p class="note">Source: AS past-paper style structured question (9 marks), as presented in the video. The exact original paper could not be verified from the video, so it is not attributed to a specific board here.</p>
+<p class="note">Source: Pearson Edexcel GCE AS Physics 6732/01 (PHY2), January 2008, Question 3 (9 marks).</p>
 
 <h2>Common mistakes</h2>
 <ul>
