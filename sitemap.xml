@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://eingangphysics.com/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
   </url>
   <url>
     <loc>https://eingangphysics.com/moments-and-torque</loc>
@@ -31,6 +31,14 @@
   <url>
     <loc>https://eingangphysics.com/magnetic-fields-em-induction</loc>
     <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://eingangphysics.com/nuclear-particle-physics-part-1</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://eingangphysics.com/nuclear-particle-physics-part-2</loc>
+    <lastmod>2026-12-18</lastmod>
   </url>
   <url>
     <loc>https://eingangphysics.com/practice-packs/</loc>
