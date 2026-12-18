@@ -2,15 +2,15 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://eingangphysics.com/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-17</lastmod>
   </url>
   <url>
     <loc>https://eingangphysics.com/moments-and-torque</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-17</lastmod>
   </url>
   <url>
     <loc>https://eingangphysics.com/current-and-resistance</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-17</lastmod>
   </url>
   <url>
     <loc>https://eingangphysics.com/momentum-and-impulse</loc>
@@ -18,14 +18,22 @@
   </url>
   <url>
     <loc>https://eingangphysics.com/capacitors</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-17</lastmod>
   </url>
   <url>
     <loc>https://eingangphysics.com/electric-fields</loc>
     <lastmod>2026-12-16</lastmod>
   </url>
   <url>
+    <loc>https://eingangphysics.com/circular-motion</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://eingangphysics.com/magnetic-fields-em-induction</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
     <loc>https://eingangphysics.com/practice-packs/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-17</lastmod>
   </url>
 </urlset>
