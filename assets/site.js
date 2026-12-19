@@ -45,3 +45,5 @@ document.addEventListener("DOMContentLoaded",()=>{
     f.innerHTML='<p style="margin:0;font-weight:600">Almost there — check your inbox and click <b>Download</b> to confirm your download.</p>';
   }));
 });
+// Cloudflare Web Analytics
+(function(){var s=document.createElement('script');s.type='module';s.src='https://static.cloudflareinsights.com/beacon.min.js';s.setAttribute('data-cf-beacon','{"token":"51a9328a4f524d5e9044db2d5cf37342"}');document.body.appendChild(s);})();
