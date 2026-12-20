@@ -159,3 +159,7 @@ article{min-width:0}
 /* Kit form inset fix 2026-12-20b: don't mask overflow by clipping */
 .pack-cta{overflow:visible}
 .kit-form-host{overflow:visible;min-width:0}
+
+/* Kit form overflow fix3 2026-12-20c: host must never exceed pack card */
+.pack-cta{overflow:hidden!important}
+.pack-cta .kit-form-host{display:block!important;width:100%!important;max-width:100%!important;min-width:0!important;box-sizing:border-box!important;overflow:hidden!important}
