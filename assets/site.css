@@ -149,3 +149,9 @@ figcaption{color:#6e6e73;font-size:13.5px;margin-top:12px;text-align:left}
  .nav nav.open .mega-panel h4{margin-top:10px}
 }
 @media(max-width:560px){.nav .btn{display:none}}
+
+/* Kit form overflow fix 2026-12-20: form host wider than pack card on laptop */
+article{min-width:0}
+.pack-cta{overflow:hidden;max-width:100%;box-sizing:border-box}
+.kit-form-host{display:block;width:100%;max-width:100%;box-sizing:border-box;overflow:hidden}
+.pack-cta .kit-form-host{margin-top:18px}
