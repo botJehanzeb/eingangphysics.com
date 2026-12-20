@@ -10,7 +10,13 @@ var uid=s.dataset.uid;s.removeAttribute("data-uid");
 var embed=document.createElement("script");embed.async=true;embed.dataset.uid=uid;
 embed.src="https://eingang-physics.kit.com/"+uid+"/index.js";
 s.parentNode.insertBefore(embed,s.nextSibling);
-var css=".formkit-background{display:none!important;min-height:0!important}"+
+var css=":host{display:block;width:100%;max-width:100%;box-sizing:border-box;overflow:hidden}"+
+"*{box-sizing:border-box!important;max-width:100%!important}"+
+".formkit-form,.formkit-fields{width:100%!important;max-width:100%!important}"+
+".formkit-column{flex:1 1 auto!important;min-width:0!important;width:100%!important}"+
+".formkit-input,.formkit-submit{width:100%!important}"+
+"h1,h2{overflow-wrap:break-word}"+
+".formkit-background{display:none!important;min-height:0!important}"+
 ".formkit-submit{background-color:#0071e3!important;color:#ffffff!important}";
 function fix(host){if(!host.shadowRoot||host.shadowRoot.querySelector("style[data-eingang-fix]"))return;
 var st=document.createElement("style");st.dataset.eingangFix="1";st.textContent=css;
