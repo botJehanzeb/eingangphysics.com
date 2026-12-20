@@ -25,6 +25,13 @@ function filterTopics(q,unit){
     n.textContent=(q||unit&&unit!=="All")?vis+" topic"+(vis===1?"":"s")+" found":"";}
 }
 document.addEventListener("DOMContentLoaded",()=>{
+  // Phone menu toggle (burger had no behaviour before 2026-12-20)
+  const burger=document.querySelector(".burger"),mainNav=document.querySelector(".nav nav");
+  if(burger&&mainNav){burger.setAttribute("aria-expanded","false");
+    burger.addEventListener("click",()=>{const open=mainNav.classList.toggle("open");
+      burger.setAttribute("aria-expanded",open);burger.textContent=open?"✕":"☰";});
+    mainNav.addEventListener("click",e=>{if(e.target.closest("a")){mainNav.classList.remove("open");
+      burger.setAttribute("aria-expanded","false");burger.textContent="☰";}});}
   let unit="All";
   const hero=document.getElementById("hero-search"),head=document.getElementById("head-search");
   [hero,head].forEach(i=>i&&i.addEventListener("input",e=>{filterTopics(e.target.value,unit);
