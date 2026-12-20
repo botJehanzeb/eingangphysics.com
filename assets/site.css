@@ -155,3 +155,7 @@ article{min-width:0}
 .pack-cta{overflow:hidden;max-width:100%;box-sizing:border-box}
 .kit-form-host{display:block;width:100%;max-width:100%;box-sizing:border-box;overflow:hidden}
 .pack-cta .kit-form-host{margin-top:18px}
+
+/* Kit form inset fix 2026-12-20b: don't mask overflow by clipping */
+.pack-cta{overflow:visible}
+.kit-form-host{overflow:visible;min-width:0}
