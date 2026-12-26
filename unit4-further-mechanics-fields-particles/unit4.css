@@ -127,6 +127,9 @@ details.section-toggle > .section-body > :first-child{margin-top:0}
 details.section-toggle.topic-cards{margin-top:0}
 details.section-toggle.topic-cards .toggle-count{margin:0 0 6px;color:var(--muted);font-size:14px}
 details.section-toggle.topic-cards .shelf-sub{margin-top:0}
+details.section-toggle.pack-cta{padding:0;margin-top:0}
+details.section-toggle .pack-label{font-weight:600;color:var(--ink);margin:0 0 10px}
+details.section-toggle.pack-cta > .section-body > details.section-toggle{margin:10px 0 0}
 details.core-practical{margin:18px 0;border-radius:8px;background:#f5f5f7;border:1px solid #e0e0e0}
 details.core-practical > summary{cursor:pointer;padding:12px 16px;font-weight:700;list-style:none;color:#1d1d1f}
 details.core-practical > summary::-webkit-details-marker{display:none}
