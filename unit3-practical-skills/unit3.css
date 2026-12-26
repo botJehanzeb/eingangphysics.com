@@ -192,3 +192,35 @@ details.section-toggle + aside.link-card, aside.link-card + details.section-togg
   .toggle-controls{display:none}
 }
 
+/* Dark mode: align Unit 3 surfaces with assets/site.css tokens.
+   Light-mode rules above stay unchanged. */
+@media (prefers-color-scheme: dark){
+  .toggle-controls,
+  .toggle-controls button.toggle-all{color:var(--muted)}
+  .topic-cards .thumb-text{background:color-mix(in srgb,var(--blue) 12%,var(--surface));color:var(--ink)}
+  .topic-cards .thumb-text span:first-child{color:var(--blue)}
+  .topic-cards .thumb-text span:last-child{color:var(--muted)}
+
+  details.section-toggle,
+  details.section-toggle.tint-gray{background:#2c2c2e}
+  details.section-toggle.tint-sage{background:#1c2a22}
+  details.section-toggle.tint-blue{background:#1a2430}
+  details.section-toggle.tint-sand{background:#2a2618}
+  details.section-toggle.tint-rose{background:#2a1e1f}
+  details.section-toggle > summary,
+  details.section-toggle > summary > h2{color:var(--ink)}
+  details.section-toggle > summary::before{color:#d1d1d6}
+  details.section-toggle.tint-sage > summary:hover{background:#24362c}
+  details.section-toggle.tint-blue > summary:hover{background:#223044}
+  details.section-toggle.tint-sand > summary:hover{background:#36301e}
+  details.section-toggle.tint-rose > summary:hover{background:#362628}
+  details.section-toggle.tint-gray > summary:hover,
+  details.section-toggle > summary:hover{background:#3a3a3c}
+  details.section-toggle > .section-body{background:var(--surface);color:var(--ink)}
+
+  figure.diagram{background:#fff;color:#1d1d1f;border-color:#d2d2d7}
+  figure.diagram figcaption{color:#3a3a3c}
+  figure.diagram a,
+  figure.diagram figcaption a{color:#0066cc}
+}
+
