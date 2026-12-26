@@ -42,6 +42,9 @@ blockquote.note p:last-child,blockquote.note ul:last-child,blockquote.note ol:la
 .cluster-nav a:hover{text-decoration:none;box-shadow:var(--shadow)}
 .cluster-nav a:last-child{text-align:right}
 .crosslinks{background:color-mix(in srgb,#0071e3 8%,#fff);border:1px solid var(--line);border-left:3px solid #0071e3;border-radius:0 14px 14px 0;padding:12px 16px;margin:0 0 22px}
+.spec-intro{margin:0 0 18px}
+.spec-intro h2{font-size:28px;margin:0 0 8px}
+.spec-intro p{margin:0;color:var(--muted)}
 .crosslinks p{margin:0}
 .crosslinks-inline{font-size:15.5px;color:var(--muted);margin:-4px 0 16px}
 @media(max-width:820px){
