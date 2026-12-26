@@ -1,0 +1,190 @@
+/* Unit 4 unified page additions. Uses the live site tokens from ../assets/site.css. */
+/* Option A · Apple Blue (Unified): white page in light mode. */
+body{background:#fff}
+.geo-answer{border-left-color:#0071e3}
+@media (prefers-color-scheme: dark){
+  body{background:var(--bg)}
+  .geo-answer{border-left-color:var(--blue)}
+}
+.geo-answer{background:color-mix(in srgb,#0071e3 8%,#fff);border-left:3px solid #0071e3;border-radius:0 12px 12px 0;padding:12px 16px;margin:0 0 18px}
+.topic-hero .geo-answer{max-width:70ch;font-size:18px;line-height:1.55;color:var(--ink)}
+article h3{font-size:23px;letter-spacing:-.015em;line-height:1.25;margin:36px 0 12px;scroll-margin-top:90px}
+article h4{font-size:19px;letter-spacing:-.01em;line-height:1.3;margin:28px 0 10px;scroll-margin-top:90px}
+article h2,article h3,article h4{scroll-margin-top:90px}
+article ul,article ol{margin:0 0 18px;padding-left:1.3em}
+article li{margin:0 0 8px}
+article hr{border:0;border-top:1px solid var(--line);margin:36px 0}
+blockquote.note{margin:18px 0;padding:12px 16px;background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--blue);border-radius:0 14px 14px 0}
+blockquote.note p:last-child,blockquote.note ul:last-child,blockquote.note ol:last-child{margin-bottom:0}
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:16px 0 22px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+.table-wrap table{border-collapse:collapse;width:100%;min-width:480px;font-size:15.5px;line-height:1.45}
+.table-wrap th,.table-wrap td{border-bottom:1px solid var(--line);border-right:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}
+.table-wrap th:last-child,.table-wrap td:last-child{border-right:0}
+.table-wrap tr:last-child td{border-bottom:0}
+.table-wrap th{background:color-mix(in srgb,var(--bg) 70%,var(--surface));font-weight:650;color:var(--ink)}
+.table-wrap tbody tr:nth-child(even) td{background:color-mix(in srgb,var(--bg) 55%,transparent)}
+.math{font-family:"STIX Two Math","Times New Roman",serif;font-style:italic}
+@media(max-width:820px){
+  .topic-hero .geo-answer{font-size:16.5px}
+  .table-wrap table{min-width:420px;font-size:14.5px}
+}
+
+/* Unit 4 cluster: topic cards, breadcrumbs, prev/next and cross-links. */
+.topic-cards{margin:4px 0 36px}
+.topic-cards .grid{grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.topic-cards a.card{color:var(--ink)}
+.topic-cards .card .thumb{height:150px}
+.topic-cards .card .actions{margin-top:4px}
+.crumb a{color:var(--muted)}
+.crumb a:hover{color:var(--blue)}
+.crumb strong{color:var(--ink);font-weight:600}
+.cluster-nav{margin-top:48px}
+.cluster-nav a:hover{text-decoration:none;box-shadow:var(--shadow)}
+.cluster-nav a:last-child{text-align:right}
+.crosslinks{background:color-mix(in srgb,#0071e3 8%,#fff);border:1px solid var(--line);border-left:3px solid #0071e3;border-radius:0 14px 14px 0;padding:12px 16px;margin:0 0 22px}
+.crosslinks p{margin:0}
+.crosslinks-inline{font-size:15.5px;color:var(--muted);margin:-4px 0 16px}
+@media(max-width:820px){
+  .cluster-nav a:last-child{text-align:left}
+}
+
+.topic-cards .thumb-text{flex-direction:column;gap:4px;background:color-mix(in srgb,var(--blue) 7%,#fff);color:#1d1d1f;font-weight:700}
+.topic-cards .thumb-text span:first-child{font-size:30px;letter-spacing:-.02em;color:#0066cc}
+.topic-cards .thumb-text span:last-child{font-size:15px;font-weight:600;color:#6e6e73}
+
+/* Calm 2-column documentation layout (page-scoped; global assets/site.css untouched). */
+.layout{grid-template-columns:240px minmax(0,1fr);gap:64px;padding-top:8px}
+.doc-main{min-width:0;max-width:820px}
+.doc-main .topic-hero{padding:10px 0 28px}
+.doc-main .topic-hero h1{margin-left:0;margin-right:0;max-width:none}
+.doc-main .topic-hero .geo-answer{max-width:none}
+.doc-main article{max-width:none}
+.crumb{padding-top:26px}
+.crumb span{padding:0 4px;color:var(--muted)}
+.rail.left{top:80px;max-height:calc(100vh - 104px);overflow-y:auto;padding-right:6px}
+.rail.left h4{margin:0 0 8px}
+.rail.left h4 + nav{margin-bottom:26px}
+.rail.left nav a{display:block;color:var(--muted);padding:5px 0 5px 14px;border-left:2px solid var(--line);line-height:1.35}
+.rail.left nav a:hover{color:var(--blue);border-left-color:var(--blue);text-decoration:none}
+.rail.left nav.unit4-pages a{color:var(--ink)}
+.rail.left nav a[aria-current="page"]{color:var(--blue);border-left-color:var(--blue);font-weight:600}
+.rail.left nav.on-this-page a.sub{padding-left:28px;font-size:14px}
+.topic-cards .grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:20px}
+.topic-cards .card{grid-column:span 2}
+.topic-cards .card .thumb{height:132px}
+.hub-extras{margin:40px 0 0;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:15px}
+.hub-extras-line{margin:0 0 6px}
+.sub-extras{margin:18px 0 0;color:var(--muted);font-size:15px}
+.video-links{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.video-links a{background:var(--surface);border:1px solid var(--line);border-radius:980px;padding:6px 14px;font-size:14px;color:var(--ink)}
+.video-links a:hover{border-color:var(--blue);color:var(--blue);text-decoration:none}
+@media(max-width:1080px){
+  .layout{grid-template-columns:210px minmax(0,1fr);gap:40px}
+  .topic-cards .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .topic-cards .card{grid-column:auto}
+}
+@media(max-width:820px){
+  .layout{grid-template-columns:minmax(0,1fr);gap:0}
+  .doc-main{max-width:none}
+  .rail.left{position:static;max-height:none;overflow:visible;margin:0 0 28px;padding:14px 16px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius)}
+  .rail.left h4 + nav{margin-bottom:12px}
+  .rail.left nav a,.rail.left nav.on-this-page a.sub{display:inline-block;border:1px solid var(--line);border-radius:980px;padding:6px 12px;margin:0 6px 8px 0;background:var(--bg);font-size:14px}
+  .rail.left nav a[aria-current="page"]{border-color:var(--blue)}
+  .rail.left nav.on-this-page a.sub{display:none}
+}
+@media(max-width:600px){
+  .topic-cards .grid{grid-template-columns:minmax(0,1fr)}
+}
+
+/* Notion-style section toggles — Option A Apple Blue Unified */
+.toggle-controls{display:flex;justify-content:flex-end;align-items:center;gap:8px;margin:22px 2px 8px;font-size:13px;color:#8a8a8e}
+.toggle-controls button.toggle-all{appearance:none;background:none;border:0;padding:0;font:inherit;color:#8a8a8e;cursor:pointer}
+.toggle-controls button.toggle-all:hover{color:var(--ink);text-decoration:underline}
+details.section-toggle,
+details.section-toggle.tint-sage,
+details.section-toggle.tint-blue,
+details.section-toggle.tint-sand,
+details.section-toggle.tint-rose,
+details.section-toggle.tint-gray{display:block;margin:0 0 11px;border-radius:8px;scroll-margin-top:90px;background:#f5f5f7;border:1px solid #e0e0e0}
+details.section-toggle > summary{display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:8px;cursor:pointer;list-style:none;color:#1d1d1f;transition:background-color .15s ease}
+details.section-toggle > summary::-webkit-details-marker{display:none}
+details.section-toggle > summary::marker{content:""}
+details.section-toggle > summary::before{content:"▸";flex:0 0 auto;width:14px;font-size:15px;line-height:1;color:#0071e3;transition:transform .2s ease;transform-origin:50% 50%}
+details.section-toggle[open] > summary::before{transform:rotate(90deg)}
+details.section-toggle.tint-sage > summary:hover,
+details.section-toggle.tint-blue > summary:hover,
+details.section-toggle.tint-sand > summary:hover,
+details.section-toggle.tint-rose > summary:hover,
+details.section-toggle.tint-gray > summary:hover,
+details.section-toggle > summary:hover{background:#ececf0}
+details.section-toggle > summary:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+details.section-toggle > summary > h2{margin:0;padding:0;border:0;font-size:19px;line-height:1.3;font-weight:700;letter-spacing:-.01em;color:#1d1d1f;scroll-margin-top:90px}
+details.section-toggle > .section-body{margin:0 6px 6px;padding:18px 20px 8px;background:#fff;border-radius:6px}
+details.section-toggle > .section-body > :first-child{margin-top:0}
+details.section-toggle.topic-cards{margin-top:0}
+details.section-toggle.topic-cards .toggle-count{margin:0 0 6px;color:var(--muted);font-size:14px}
+details.section-toggle.topic-cards .shelf-sub{margin-top:0}
+details.core-practical{margin:18px 0;border-radius:8px;background:#f5f5f7;border:1px solid #e0e0e0}
+details.core-practical > summary{cursor:pointer;padding:12px 16px;font-weight:700;list-style:none;color:#1d1d1f}
+details.core-practical > summary::-webkit-details-marker{display:none}
+details.core-practical > summary::before{content:"▸";display:inline-block;margin-right:8px;color:#0071e3}
+details.core-practical[open] > summary::before{transform:rotate(90deg)}
+details.core-practical .practical-body{padding:0 16px 12px}
+.practical-note{font-size:15px;color:var(--muted);margin:0 0 12px}
+@media (max-width:820px){
+  details.section-toggle > summary{padding:11px 14px}
+  details.section-toggle > summary > h2{font-size:17px}
+  details.section-toggle > .section-body{margin:0 4px 4px;padding:14px 12px 6px}
+}
+@media print{
+  details.section-toggle > .section-body,details.core-practical .practical-body{display:block!important}
+  .toggle-controls{display:none}
+}
+
+/* TIP / EXAM TECHNIQUE / WATCH OUT callouts — Option A, light and dark */
+blockquote.callout{position:relative;padding-top:14px}
+blockquote.callout .callout-badge{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-radius:980px;padding:2px 9px;margin:0 0 8px}
+blockquote.callout-tip{background:color-mix(in srgb,#0071e3 8%,#fff);border-left-color:#0071e3}
+blockquote.callout-tip .callout-badge{background:color-mix(in srgb,#0071e3 14%,#fff);color:#0071e3}
+blockquote.callout-exam{background:color-mix(in srgb,#34c759 8%,#fff);border-left-color:#248a3d}
+blockquote.callout-exam .callout-badge{background:color-mix(in srgb,#34c759 16%,#fff);color:#1f7a34}
+blockquote.callout-watch{background:color-mix(in srgb,#ff9f0a 10%,#fff);border-left-color:#c93400}
+blockquote.callout-watch .callout-badge{background:color-mix(in srgb,#ff9f0a 18%,#fff);color:#9a3412}
+.explain-chain,.worked-example,.derive-block{scroll-margin-top:90px}
+
+/* Dark mode: align Unit 4 surfaces with assets/site.css tokens. */
+@media (prefers-color-scheme: dark){
+  .toggle-controls,
+  .toggle-controls button.toggle-all{color:var(--muted)}
+  .topic-cards .thumb-text{background:color-mix(in srgb,var(--blue) 12%,var(--surface));color:var(--ink)}
+  .topic-cards .thumb-text span:first-child{color:var(--blue)}
+  .topic-cards .thumb-text span:last-child{color:var(--muted)}
+
+  details.section-toggle,
+  details.section-toggle.tint-sage,
+  details.section-toggle.tint-blue,
+  details.section-toggle.tint-sand,
+  details.section-toggle.tint-rose,
+  details.section-toggle.tint-gray,
+  details.core-practical{background:#2c2c2e;border-color:var(--line)}
+  details.section-toggle > summary,
+  details.section-toggle > summary > h2,
+  details.core-practical > summary{color:var(--ink)}
+  details.section-toggle > summary::before,
+  details.core-practical > summary::before{color:var(--blue)}
+  details.section-toggle.tint-sage > summary:hover,
+  details.section-toggle.tint-blue > summary:hover,
+  details.section-toggle.tint-sand > summary:hover,
+  details.section-toggle.tint-rose > summary:hover,
+  details.section-toggle.tint-gray > summary:hover,
+  details.section-toggle > summary:hover,
+  details.core-practical > summary:hover{background:#3a3a3c}
+  details.section-toggle > .section-body{background:var(--surface);color:var(--ink)}
+  .geo-answer,.crosslinks{background:color-mix(in srgb,var(--blue) 12%,var(--surface));border-left-color:var(--blue)}
+  blockquote.callout-tip{background:color-mix(in srgb,var(--blue) 14%,var(--surface));border-left-color:var(--blue)}
+  blockquote.callout-tip .callout-badge{background:color-mix(in srgb,var(--blue) 22%,var(--surface));color:var(--blue)}
+  blockquote.callout-exam{background:color-mix(in srgb,#30d158 12%,var(--surface));border-left-color:#30d158}
+  blockquote.callout-exam .callout-badge{background:color-mix(in srgb,#30d158 20%,var(--surface));color:#30d158}
+  blockquote.callout-watch{background:color-mix(in srgb,#ff9f0a 12%,var(--surface));border-left-color:#ff9f0a}
+  blockquote.callout-watch .callout-badge{background:color-mix(in srgb,#ff9f0a 20%,var(--surface));color:#ffb340}
+}
