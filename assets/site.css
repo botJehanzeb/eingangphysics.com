@@ -13,12 +13,14 @@ header{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--surfa
 .nav .spacer{flex:1}
 .searchbox{display:flex;align-items:center;gap:8px;background:var(--bg);border:1px solid var(--line);border-radius:980px;padding:7px 14px;min-width:210px}
 .searchbox input{border:0;background:none;outline:0;font:inherit;font-size:15px;color:var(--ink);width:100%}
-.btn{display:inline-block;background:var(--bluefill);color:#fff!important;padding:10px 22px;border-radius:980px;font-size:16px;font-weight:500;border:0;cursor:pointer;white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;background:var(--bluefill);color:#fff!important;padding:10px 22px;border-radius:980px;font-size:16px;font-weight:500;line-height:1.2;text-align:center;border:0;cursor:pointer;white-space:nowrap}
 .btn:hover{text-decoration:none;filter:brightness(1.08)}
 .btn.ghost{background:none;color:var(--blue)!important;border:1px solid var(--blue)}
 .mega{position:relative}
 .mega-panel{display:none;position:absolute;top:calc(100% + 14px);left:-16px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px;width:640px;grid-template-columns:repeat(3,1fr);gap:18px}
-.mega:hover .mega-panel,.mega:focus-within .mega-panel{display:grid}
+/* Invisible hover bridge across the 14px gap so the pointer can travel from Units ▾ into the panel */
+.mega-panel::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:18px}
+.mega:hover:not(.dismissed) .mega-panel,.mega:focus-within:not(.dismissed) .mega-panel,.mega.open .mega-panel{display:grid}
 .mega-panel h4{margin:0 0 8px;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
 .mega-panel a{display:block;padding:4px 0;color:var(--ink);font-size:15px}
 .burger{display:none;background:none;border:0;font-size:24px;color:var(--ink);cursor:pointer}
@@ -130,7 +132,7 @@ figcaption{color:#6e6e73;font-size:13.5px;margin-top:12px;text-align:left}
 .pack-cta h2{font-size:28px;margin:0 0 10px}
 .pack-cta p{color:var(--muted)}
 .pack-cta .kitform{margin-top:18px}
-.railcard .btn{width:100%;text-align:center}
+.railcard .btn{width:100%;text-align:center;display:flex}
 .pack-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
 .pack-card .actions{margin-top:auto}
 .page-hero{padding:72px 0 8px;text-align:center}
@@ -146,6 +148,7 @@ figcaption{color:#6e6e73;font-size:13.5px;margin-top:12px;text-align:left}
  .nav nav.open{display:flex;flex-direction:column;gap:4px;position:absolute;top:56px;left:-16px;right:-16px;background:var(--surface);border-bottom:1px solid var(--line);box-shadow:var(--shadow);padding:14px 20px 18px;z-index:60}
  .nav nav.open>a,.nav nav.open .mega>a{display:block;padding:9px 0;font-size:16px}
  .nav nav.open .mega-panel{display:block;position:static;width:auto;box-shadow:none;border:0;padding:4px 0 8px 14px}
+ .nav nav.open .mega-panel::before{display:none}
  .nav nav.open .mega-panel h4{margin-top:10px}
 }
 @media(max-width:560px){.nav .btn{display:none}}
