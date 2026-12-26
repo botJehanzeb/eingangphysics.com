@@ -32,6 +32,66 @@ document.addEventListener("DOMContentLoaded",()=>{
       burger.setAttribute("aria-expanded",open);burger.textContent=open?"✕":"☰";});
     mainNav.addEventListener("click",e=>{if(e.target.closest("a")){mainNav.classList.remove("open");
       burger.setAttribute("aria-expanded","false");burger.textContent="☰";}});}
+  // Units mega-menu: CSS hover/focus plus click and Escape so the panel stays usable
+  const mega=document.querySelector(".mega");
+  if(mega){
+    const trigger=mega.querySelector(":scope > a"),panel=mega.querySelector(".mega-panel");
+    if(trigger&&panel){
+      if(!panel.id)panel.id="units-menu";
+      trigger.setAttribute("aria-controls",panel.id);
+      trigger.setAttribute("aria-expanded","false");
+      const desktop=()=>window.matchMedia("(min-width:821px)").matches;
+      let suppressFocusOpen=false;
+      const setOpen=open=>{
+        mega.classList.toggle("open",open);
+        mega.classList.toggle("dismissed",!open);
+        trigger.setAttribute("aria-expanded",open?"true":"false");
+      };
+      const close=()=>{
+        mega.classList.remove("open");
+        mega.classList.add("dismissed");
+        trigger.setAttribute("aria-expanded","false");
+      };
+      trigger.addEventListener("click",e=>{
+        if(!desktop())return;
+        e.preventDefault();
+        const next=!mega.classList.contains("open");
+        setOpen(next);
+      });
+      panel.addEventListener("click",e=>{if(e.target.closest("a")&&desktop())close();});
+      document.addEventListener("click",e=>{if(!mega.contains(e.target))close();});
+      document.addEventListener("keydown",e=>{
+        if(e.key==="Escape"&&(mega.classList.contains("open")||mega.matches(":hover")||mega.contains(document.activeElement))){
+          suppressFocusOpen=true;
+          close();
+          trigger.focus();
+          suppressFocusOpen=false;
+        }
+      });
+      mega.addEventListener("mouseenter",()=>{
+        if(!desktop())return;
+        mega.classList.remove("dismissed");
+        trigger.setAttribute("aria-expanded","true");
+      });
+      mega.addEventListener("mouseleave",()=>{
+        if(!mega.contains(document.activeElement))mega.classList.remove("dismissed");
+        if(!mega.classList.contains("open")&&!mega.contains(document.activeElement))
+          trigger.setAttribute("aria-expanded","false");
+      });
+      mega.addEventListener("focusin",()=>{
+        if(!desktop()||suppressFocusOpen)return;
+        mega.classList.remove("dismissed");
+        trigger.setAttribute("aria-expanded","true");
+      });
+      mega.addEventListener("focusout",()=>{setTimeout(()=>{
+        if(!mega.contains(document.activeElement)){
+          mega.classList.remove("dismissed");
+          if(!mega.classList.contains("open")&&!mega.matches(":hover"))
+            trigger.setAttribute("aria-expanded","false");
+        }
+      },0);});
+    }
+  }
   let unit="All";
   const hero=document.getElementById("hero-search"),head=document.getElementById("head-search");
   [hero,head].forEach(i=>i&&i.addEventListener("input",e=>{filterTopics(e.target.value,unit);
