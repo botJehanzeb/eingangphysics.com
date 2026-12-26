@@ -1,4 +1,11 @@
 /* Unit 3 unified page additions. Uses the live site tokens from ../assets/site.css. */
+/* Option A · Apple Blue (Unified): white page in light mode. */
+body{background:#fff}
+.geo-answer{border-left-color:#0071e3}
+@media (prefers-color-scheme: dark){
+  body{background:var(--bg)}
+  .geo-answer{border-left-color:var(--blue)}
+}
 .video-pair{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:8px 0 28px}
 .video-label{margin:0 0 8px;font-size:14px;font-weight:600;color:var(--muted);letter-spacing:.02em}
 .video-pair .video{margin:0 0 12px}
@@ -8,7 +15,7 @@
 .toc li{margin:0 0 6px;break-inside:avoid}
 .toc a{color:var(--ink)}
 .toc a:hover{color:var(--blue)}
-.geo-answer{background:color-mix(in srgb,var(--blue) 8%,var(--surface));border-left:3px solid var(--blue);border-radius:0 12px 12px 0;padding:12px 16px;margin:0 0 18px}
+.geo-answer{background:color-mix(in srgb,#0071e3 8%,#fff);border-left:3px solid #0071e3;border-radius:0 12px 12px 0;padding:12px 16px;margin:0 0 18px}
 .topic-hero .geo-answer{max-width:70ch;font-size:18px;line-height:1.55;color:var(--ink)}
 article h3{font-size:23px;letter-spacing:-.015em;line-height:1.25;margin:36px 0 12px;scroll-margin-top:90px}
 article h4{font-size:19px;letter-spacing:-.01em;line-height:1.3;margin:28px 0 10px;scroll-margin-top:90px}
@@ -156,22 +163,23 @@ details.worked-toggle .worked-body p:last-child{margin-bottom:0}
 .toggle-controls{display:flex;justify-content:flex-end;align-items:center;gap:8px;margin:22px 2px 8px;font-size:13px;color:#8a8a8e}
 .toggle-controls button.toggle-all{appearance:none;background:none;border:0;padding:0;font:inherit;color:#8a8a8e;cursor:pointer}
 .toggle-controls button.toggle-all:hover{color:var(--ink);text-decoration:underline}
-details.section-toggle{display:block;margin:0 0 11px;border-radius:8px;scroll-margin-top:90px;background:#f0f0ef}
-details.section-toggle.tint-sage{background:#eaf2ec}
-details.section-toggle.tint-blue{background:#e8f2fa}
-details.section-toggle.tint-sand{background:#f9f3df}
-details.section-toggle.tint-rose{background:#faeceb}
-details.section-toggle.tint-gray{background:#f0f0ef}
+details.section-toggle,
+details.section-toggle.tint-sage,
+details.section-toggle.tint-blue,
+details.section-toggle.tint-sand,
+details.section-toggle.tint-rose,
+details.section-toggle.tint-gray{display:block;margin:0 0 11px;border-radius:8px;scroll-margin-top:90px;background:#f5f5f7;border:1px solid #e0e0e0}
 details.section-toggle > summary{display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:8px;cursor:pointer;list-style:none;color:#1d1d1f;transition:background-color .15s ease}
 details.section-toggle > summary::-webkit-details-marker{display:none}
 details.section-toggle > summary::marker{content:""}
-details.section-toggle > summary::before{content:"▸";flex:0 0 auto;width:14px;font-size:15px;line-height:1;color:#6e6e73;transition:transform .2s ease;transform-origin:50% 50%}
+details.section-toggle > summary::before{content:"▸";flex:0 0 auto;width:14px;font-size:15px;line-height:1;color:#0071e3;transition:transform .2s ease;transform-origin:50% 50%}
 details.section-toggle[open] > summary::before{transform:rotate(90deg)}
-details.section-toggle.tint-sage > summary:hover{background:#dce9df}
-details.section-toggle.tint-blue > summary:hover{background:#d9e9f6}
-details.section-toggle.tint-sand > summary:hover{background:#f1e8cb}
-details.section-toggle.tint-rose > summary:hover{background:#f3dedc}
-details.section-toggle.tint-gray > summary:hover{background:#e4e4e2}
+details.section-toggle.tint-sage > summary:hover,
+details.section-toggle.tint-blue > summary:hover,
+details.section-toggle.tint-sand > summary:hover,
+details.section-toggle.tint-rose > summary:hover,
+details.section-toggle.tint-gray > summary:hover,
+details.section-toggle > summary:hover{background:#ececf0}
 details.section-toggle > summary:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 details.section-toggle > summary > h2{margin:0;padding:0;border:0;font-size:19px;line-height:1.3;font-weight:700;letter-spacing:-.01em;color:#1d1d1f;scroll-margin-top:90px}
 details.section-toggle > .section-body{margin:0 6px 6px;padding:18px 20px 8px;background:#fff;border-radius:6px}
@@ -202,21 +210,22 @@ details.section-toggle + aside.link-card, aside.link-card + details.section-togg
   .topic-cards .thumb-text span:last-child{color:var(--muted)}
 
   details.section-toggle,
-  details.section-toggle.tint-gray{background:#2c2c2e}
-  details.section-toggle.tint-sage{background:#1c2a22}
-  details.section-toggle.tint-blue{background:#1a2430}
-  details.section-toggle.tint-sand{background:#2a2618}
-  details.section-toggle.tint-rose{background:#2a1e1f}
+  details.section-toggle.tint-sage,
+  details.section-toggle.tint-blue,
+  details.section-toggle.tint-sand,
+  details.section-toggle.tint-rose,
+  details.section-toggle.tint-gray{background:#2c2c2e;border-color:var(--line)}
   details.section-toggle > summary,
   details.section-toggle > summary > h2{color:var(--ink)}
-  details.section-toggle > summary::before{color:#d1d1d6}
-  details.section-toggle.tint-sage > summary:hover{background:#24362c}
-  details.section-toggle.tint-blue > summary:hover{background:#223044}
-  details.section-toggle.tint-sand > summary:hover{background:#36301e}
-  details.section-toggle.tint-rose > summary:hover{background:#362628}
+  details.section-toggle > summary::before{color:var(--blue)}
+  details.section-toggle.tint-sage > summary:hover,
+  details.section-toggle.tint-blue > summary:hover,
+  details.section-toggle.tint-sand > summary:hover,
+  details.section-toggle.tint-rose > summary:hover,
   details.section-toggle.tint-gray > summary:hover,
   details.section-toggle > summary:hover{background:#3a3a3c}
   details.section-toggle > .section-body{background:var(--surface);color:var(--ink)}
+  .geo-answer{background:color-mix(in srgb,var(--blue) 12%,var(--surface));border-left-color:var(--blue)}
 
   figure.diagram{background:#fff;color:#1d1d1f;border-color:#d2d2d7}
   figure.diagram figcaption{color:#3a3a3c}
