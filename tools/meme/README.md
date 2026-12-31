@@ -2,9 +2,19 @@
 
 These scripts prepare images for the private R2 bucket used by `worker/meme`. Real memes stay out of the static site.
 
-## TODO: after the Worker is live
+## Live status
 
-`/meme/` is currently `noindex` and omitted from `sitemap.xml` because the Worker is not deployed yet. When the Worker is live, remove the noindex tag from `meme/index.html` and add `https://eingangphysics.com/meme/` back to `sitemap.xml`.
+The Worker is live at `https://meme.eingangphysics.workers.dev`. `/meme/` is indexable and listed in `sitemap.xml`. The current schedule runs through **2027-01-12**.
+
+## Deploy
+
+```bash
+cd worker/meme
+npx wrangler login
+npx wrangler deploy
+```
+
+`wrangler.toml` uses Worker name `meme`, so this updates the live Worker.
 
 ## Upload
 
@@ -14,18 +24,15 @@ cd worker/meme && npm install
 node tools/meme/upload.mjs /path/to/images
 ```
 
-The script converts each image to WebP, stores it under `memes/<uuid>.webp`, and appends the key to `schedule.json` on the next free Europe/Berlin date (one meme per day).
+The script converts each image to WebP, stores it under `memes/<uuid>.webp`, and appends the key to `schedule.json` on the next free Europe/Berlin date (one meme per day). New batches continue after the last scheduled date.
+
+For a remote upload, omit `--local` and authenticate with Wrangler login or `CLOUDFLARE_API_TOKEN` (Account → R2 edit). Optional `MEME_R2_BUCKET` defaults to `eingang-memes`.
 
 Local Miniflare bucket:
 
 ```bash
 node tools/meme/upload.mjs tools/meme/fixtures --local --start yesterday
 ```
-
-Auth:
-
-- Wrangler login, or `CLOUDFLARE_API_TOKEN` with Account → R2 edit
-- Optional `MEME_R2_BUCKET` (default `eingang-memes`)
 
 `--local` writes to `worker/meme/.wrangler/state` for `wrangler dev`.
 
