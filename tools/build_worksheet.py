@@ -49,6 +49,13 @@ ln <span class="math">Q</span> = ln <span class="math">Q</span><sub>0</sub> − 
             ("electric fields", "Electric fields"),
             ("electromagnetic induction", "Electromagnetic induction"),
         ],
+        "notes": [
+            {
+                "id": "jan22-q14",
+                "where": "markscheme",
+                "text": "Likely misprint in the published mark scheme: the alternative methods for (c) print “0.65–0.75 s” and “0.56 A, 0.7 s”; these appear to mean “6.5–7.5 s” and “0.056 mA, 7 s”.",
+            },
+        ],
     },
     "momentum-and-impulse": {
         "slug": "momentum-and-impulse",
@@ -80,6 +87,13 @@ ln <span class="math">Q</span> = ln <span class="math">Q</span><sub>0</sub> − 
             ("momentum", "Momentum"),
             ("Newton's second law (F = Δp/Δt)", "Newton's second law (F = Δp/Δt)"),
         ],
+        "notes": [
+            {
+                "id": "jun21-q15",
+                "where": "markscheme",
+                "text": "Likely misprint in the published mark scheme: part (c) also prints “(θ = 8.3°)” next to the answer, which does not match the correct value of 1.45 × 10⁻⁷ rad.",
+            },
+        ],
     },
     "circular-motion": {
         "slug": "circular-motion",
@@ -110,6 +124,48 @@ ln <span class="math">Q</span> = ln <span class="math">Q</span><sub>0</sub> − 
             ("conical pendulum", "Conical pendulum"),
             ("work, energy and mechanics", "Work, energy and mechanics"),
             ("electric fields", "Electric fields"),
+        ],
+        "notes": [
+            {
+                "id": "jan21-q12",
+                "where": "markscheme",
+                "text": "Likely misprint in the published mark scheme: “v = 2πfr/T” has an extra “/T”; it should read v = 2πfr (or v = 2πr/T).",
+            },
+            {
+                "id": "jan22-q15",
+                "where": "markscheme",
+                "text": "Likely misprint in the published mark scheme: “a = ω²/r” should read a = rω².",
+            },
+            {
+                "id": "jan23-q13",
+                "where": "question",
+                "text": "Note: the question gives 52 m s⁻¹ in the introduction and 54 m s⁻¹ in part (a)(i). The mark scheme accepts either value.",
+            },
+            {
+                "id": "jan25-q15",
+                "where": "markscheme",
+                "text": "Likely misprint in the published mark scheme: “0.429 s” in the example calculation should read 0.0429 s.",
+            },
+            {
+                "id": "oct19-q13",
+                "where": "markscheme",
+                "text": "Likely typographical slip in the published mark scheme example for (b): “62 s / 60” and a doubled “= =”.",
+            },
+            {
+                "id": "jun20-q16",
+                "where": "question",
+                "text": "Note: “circular path or radius r” should read “of radius r”, and the paper uses both R and r for the same radius.",
+            },
+            {
+                "id": "jun21-q13",
+                "where": "markscheme",
+                "text": "Possible misprint in the published mark scheme: 0.071 J appears to be the change in gravitational potential energy rather than the required kinetic energy (about 0.0178 J).",
+            },
+            {
+                "id": "jun23-q15",
+                "where": "markscheme",
+                "text": "Likely misprint in the published mark scheme: “0.0095 g” should read 0.0095 kg.",
+            },
         ],
     },
 }
@@ -150,6 +206,17 @@ def part_html(part):
     )
 
 
+def note_html(topic, qid, where):
+    notes = [
+        item for item in topic.get("notes", [])
+        if item["id"] == qid and item["where"] == where
+    ]
+    return "".join(
+        f'<p class="ws-note">⚠︎ {escape(item["text"])}</p>'
+        for item in notes
+    )
+
+
 def card_html(q, n, topic):
     concepts = q["concepts"]
     tags = "".join(f'<span class="tag">{escape(c)}</span>' for c in concepts)
@@ -158,6 +225,8 @@ def card_html(q, n, topic):
     marks = q["marks"]
     mark_label = "1 mark" if marks == 1 else f"{marks} marks"
     walk = topic["walkthrough_href"]
+    question_notes = note_html(topic, q["id"], "question")
+    markscheme_notes = note_html(topic, q["id"], "markscheme")
     return f'''<article class="ws-card" id="{escape(q["id"])}" data-difficulty="{DIFF[q["difficulty"]]}" data-concepts="{escape("|".join(concepts))}" data-marks="{marks}">
 <p class="ws-label">{escape(q["source"])}</p>
 <div class="ws-meta">
@@ -167,11 +236,12 @@ def card_html(q, n, topic):
 </div>
 <h2>Question {n}</h2>
 <div class="ws-stem">{q["stem_html"]}</div>
+{question_notes}
 {figures}
 {parts}
 <details class="answer-toggle">
 <summary>Show mark scheme</summary>
-<div class="answer-body">{q["markscheme_html"]}</div>
+<div class="answer-body">{q["markscheme_html"]}{markscheme_notes}</div>
 </details>
 <div class="ws-actions"><a href="{walk}">{escape(topic["walkthrough_label"])}</a></div>
 </article>'''
@@ -208,6 +278,12 @@ def build(topic_key, bundle_override=None):
     used = {c for q in questions for c in q["concepts"]}
     if used != known:
         raise SystemExit(f"concept mismatch: extra {sorted(used - known)} missing {sorted(known - used)}")
+    ids = {q["id"] for q in questions}
+    for item in topic.get("notes", []):
+        if item["id"] not in ids:
+            raise SystemExit(f"note for unknown question {item['id']}")
+        if item["where"] not in {"question", "markscheme"}:
+            raise SystemExit(f"note where must be question or markscheme, got {item['where']}")
     cards = "\n\n".join(card_html(q, i, topic) for i, q in enumerate(questions, 1))
     formulas = formula_body(topic, bundle)
     canonical = f"https://eingangphysics.com/worksheets/{topic['slug']}/"
