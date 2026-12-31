@@ -127,7 +127,7 @@ def main():
 <button class="burger" aria-label="Menu">☰</button>
 </div></header>
 
-<main class="wrap ws-page">
+<main class="wrap ws-page ws-sheet">
 <nav aria-label="Breadcrumb" class="crumb"><a href="../../">Home</a> <span aria-hidden="true">/</span> <a href="../">Worksheets</a> <span aria-hidden="true">/</span> <strong aria-current="page">Capacitors</strong></nav>
 <section class="topic-hero">
 <h1>Capacitors worksheet</h1>
@@ -136,6 +136,8 @@ def main():
 <p class="meta"><span>By <b>Jehanzeb Waqar</b></span><span>MSc Experimental Particle Physics</span><span>Updated 31 Dec 2026</span></p>
 </section>
 
+<div class="ws-layout">
+<aside class="ws-side" aria-label="Worksheet tools">
 <div class="ws-toolbar">
 <p class="ws-count" id="ws-count">Showing 40 of 40 questions · {total_marks} marks</p>
 <button type="button" class="btn ghost ws-print" id="ws-print">Print</button>
@@ -161,9 +163,40 @@ def main():
 
 <p class="ws-empty" id="ws-empty" hidden>No questions match those filters.</p>
 
-{cards}
+<!-- Video card copy: edit here only. -->
+<article class="card ws-video-card">
+<a class="thumb" href="../../capacitors/#videos" aria-label="Watch the capacitors walkthrough"><img src="https://i.ytimg.com/vi/Ybhjo1Ei-pI/hqdefault.jpg" alt="Capacitors video thumbnail" width="480" height="360" loading="lazy" decoding="async"></a>
+<span class="body">
+<span class="code">▶ The whole topic in one video</span>
+<p>Charging, discharging, time constants and energy, worked through past-paper questions in detail.</p>
+<span class="actions"><a class="btn" href="../../capacitors/#videos">Watch now</a></span>
+</span>
+</article>
 
+<details class="ws-formula">
+<summary>Formula sheet: capacitors</summary>
+<div class="ws-formula-body">
+<p class="ws-formula-note">From the Edexcel IAL list of data, formulae and relationships</p>
+<p><strong>Capacitance</strong><br><span class="math">C</span> = <span class="math">Q</span> / <span class="math">V</span></p>
+<p><strong>Energy stored in capacitor</strong><br>
+<span class="math">W</span> = ½<span class="math">QV</span><br>
+<span class="math">W</span> = ½<span class="math">CV</span><sup>2</sup><br>
+<span class="math">W</span> = <span class="math">Q</span><sup>2</sup> / 2<span class="math">C</span> &nbsp;(½ <span class="math">Q</span><sup>2</sup>/<span class="math">C</span>)</p>
+<p><strong>Capacitor discharge</strong><br>
+<span class="math">Q</span> = <span class="math">Q</span><sub>0</sub>e<sup>−<span class="math">t</span>/<span class="math">RC</span></sup></p>
+<p><strong>Resistor-capacitor discharge</strong><br>
+<span class="math">I</span> = <span class="math">I</span><sub>0</sub>e<sup>−<span class="math">t</span>/<span class="math">RC</span></sup><br>
+<span class="math">V</span> = <span class="math">V</span><sub>0</sub>e<sup>−<span class="math">t</span>/<span class="math">RC</span></sup><br>
+ln <span class="math">Q</span> = ln <span class="math">Q</span><sub>0</sub> − <span class="math">t</span>/<span class="math">RC</span></p>
+</div>
+</details>
+</aside>
+
+<div class="ws-main">
+{cards}
 <nav class="prevnext cluster-nav" aria-label="More worksheets"><a href="../"><span>← All worksheets</span><b>Physics worksheets</b></a><a href="../../capacitors/#videos"><span>Walkthrough →</span><b>Capacitors past paper questions</b></a></nav>
+</div>
+</div>
 </main>
 
 <footer><div class="wrap foot">

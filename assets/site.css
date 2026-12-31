@@ -279,9 +279,34 @@ details.answer-toggle .answer-body{padding:12px 16px 6px;border-top:1px solid va
  .ws-unit h2{font-size:24px}
  .ws-card{padding:18px 16px 14px}
 }
+/* Capacitors worksheet: readable question column + sticky tools panel */
+.ws-sheet .ws-layout{display:flex;flex-direction:column;gap:22px}
+.ws-sheet .ws-side{display:flex;flex-direction:column;gap:16px}
+.ws-sheet .ws-video-card{overflow:hidden}
+.ws-sheet .ws-video-card .thumb{display:block;height:auto!important;max-height:none;padding:0;overflow:visible;background:#000}
+.ws-sheet .ws-video-card .thumb img{display:block;width:100%;height:auto!important;max-height:none!important;object-fit:contain}
+.ws-sheet .ws-video-card .btn{margin-top:4px}
+.ws-formula{border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);padding:0}
+.ws-formula summary{cursor:pointer;list-style:none;padding:14px 16px;font-weight:700;color:var(--ink)}
+.ws-formula summary::-webkit-details-marker{display:none}
+.ws-formula summary::before{content:"▸";display:inline-block;margin-right:8px;color:var(--blue)}
+.ws-formula[open] summary::before{content:"▾"}
+.ws-formula-body{padding:0 16px 14px}
+.ws-formula-note{color:var(--muted);font-size:14px;margin:0 0 12px}
+.ws-formula-body p{margin:0 0 12px}
+.ws-sheet .ws-stem,.ws-sheet .ws-part,.ws-sheet .answer-body,.ws-sheet .ws-card h2,.ws-sheet .ws-meta,.ws-sheet .ws-label{max-width:70ch}
+.ws-sheet .ws-figure{max-width:100%}
+@media(min-width:1024px){
+ .ws-sheet .ws-layout{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:32px;align-items:start}
+ .ws-sheet .ws-main{grid-column:1;grid-row:1;min-width:0}
+ .ws-sheet .ws-side{grid-column:2;grid-row:1;position:sticky;top:72px;max-height:calc(100vh - 88px);overflow-y:auto;padding-bottom:8px}
+ .ws-sheet .ws-filters{padding:16px}
+ .ws-sheet .ws-toolbar{margin:0}
+}
 @media print{
- header,footer,.ws-filters,.ws-toolbar,.ws-print,.burger,.btn,nav.crumb,.ws-actions{display:none!important}
+ header,footer,.ws-side,.ws-filters,.ws-toolbar,.ws-print,.burger,.btn,nav.crumb,.ws-actions,.ws-video-card,.ws-formula{display:none!important}
  body{background:#fff;color:#000}
+ .ws-sheet .ws-layout{display:block}
  .ws-card{break-inside:auto;border-color:#ccc;box-shadow:none}
  .ws-figure{break-inside:avoid;page-break-inside:avoid}
  details.answer-toggle{border-color:#ccc}
