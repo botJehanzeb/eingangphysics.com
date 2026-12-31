@@ -259,7 +259,7 @@ details.hub-toggle details.hub-toggle{background:#f5f5f7;margin:8px 0}
 .ws-attrib{color:var(--muted);font-size:14.5px;margin:0 0 12px}
 .ws-card{scroll-margin-top:90px}
 .ws-figure{margin:16px auto;padding:14px;background:#fff;width:fit-content;max-width:100%}
-.ws-figure img{width:auto;max-width:100%;height:auto}
+.ws-figure img{max-width:100%;height:auto}
 .ws-part{margin:0 0 14px}
 .ws-part-label{margin:0 0 6px}
 .ws-part-marks{color:var(--muted);font-weight:500}

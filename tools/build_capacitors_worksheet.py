@@ -22,14 +22,27 @@ CONCEPTS = [
 ]
 
 
+def display_size(width, height):
+    """Figures were cropped from 250 DPI renders, so show them near printed size.
+
+    Keep the full-resolution file for retina. Display at 0.5× stored pixels.
+    """
+    width = int(width)
+    height = int(height)
+    disp_w = max(1, round(width * 0.5))
+    disp_h = max(1, round(height * disp_w / width))
+    return disp_w, disp_h
+
+
 def figure_html(fig):
     name = Path(fig["file"]).name
     caption = fig.get("caption") or ""
     cap = f"<figcaption>{escape(caption)}</figcaption>" if caption else ""
+    disp_w, disp_h = display_size(fig["width"], fig["height"])
     return (
         f'<figure class="ws-figure">'
         f'<img src="../../img/worksheets/capacitors/{escape(name)}" '
-        f'width="{int(fig["width"])}" height="{int(fig["height"])}" '
+        f'width="{disp_w}" height="{disp_h}" '
         f'alt="{escape(fig["alt"])}" loading="lazy" decoding="async">'
         f"{cap}</figure>"
     )
