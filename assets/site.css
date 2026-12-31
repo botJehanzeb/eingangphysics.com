@@ -258,8 +258,8 @@ details.hub-toggle details.hub-toggle{background:#f5f5f7;margin:8px 0}
 .ws-actions{display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin-top:8px}
 .ws-attrib{color:var(--muted);font-size:14.5px;margin:0 0 12px}
 .ws-card{scroll-margin-top:90px}
-.ws-figure{margin:16px 0;padding:14px;background:#fff}
-.ws-figure img{max-width:100%;height:auto}
+.ws-figure{margin:16px auto;padding:14px;background:#fff;width:fit-content;max-width:100%}
+.ws-figure img{width:auto;max-width:100%;height:auto}
 .ws-part{margin:0 0 14px}
 .ws-part-label{margin:0 0 6px}
 .ws-part-marks{color:var(--muted);font-weight:500}
@@ -321,8 +321,12 @@ details.answer-toggle .answer-body{padding:12px 16px 6px;border-top:1px solid va
  .ws-sheet .ws-video-card{grid-template-columns:96px minmax(0,1fr);gap:10px;padding:10px}
  .ws-sheet .ws-video-thumb,.ws-sheet .ws-video-thumb img{width:96px}
 }
-@media(min-width:1024px) and (max-height:740px){
- .ws-sheet .ws-concept-chips{max-height:92px;overflow-y:auto}
+@media(min-width:1024px) and (max-height:780px){
+ .ws-sheet .ws-side{gap:6px}
+ .ws-sheet .ws-filters{padding:8px 10px}
+ .ws-sheet .ws-filter-row{margin:0 0 6px}
+ .ws-sheet .ws-filters .chip{padding:3px 8px;font-size:12px}
+ .ws-sheet .ws-concept-chips{max-height:none;overflow:visible}
 }
 @media print{
  header,footer,.ws-side,.ws-filters,.ws-toolbar,.ws-print,.burger,.btn,nav.crumb,.ws-actions,.ws-video-card,.ws-formula{display:none!important}
