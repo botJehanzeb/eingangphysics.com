@@ -343,6 +343,10 @@ def build(topic_key, bundle_override=None):
 <a class="btn" href="{topic["walkthrough_href"]}">Watch now</a>
 </div>
 </article>
+<article class="ws-meme-card">
+<p class="ws-video-label">Meme of the day</p>
+<a href="../../meme/">Open today’s meme →</a>
+</article>
 
 <div class="ws-toolbar">
 <p class="ws-count" id="ws-count">Showing {len(questions)} of {len(questions)} questions · {total_marks} marks</p>

@@ -1,0 +1,10 @@
+name = "eingang-meme"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+# Private bucket only. Do not enable public access or r2.dev.
+[[r2_buckets]]
+binding = "MEMES"
+bucket_name = "eingang-memes"
+preview_bucket_name = "eingang-memes"
