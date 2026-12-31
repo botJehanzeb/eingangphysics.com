@@ -225,6 +225,51 @@ async function initHomeMeme(){
     shareBtn,downloadBtn,copyBtn,feedbackId:"home-meme-feedback",
     getMeme:()=>memeImg,date,shareUrl
   });
+  bindHomeMemeDialog({
+    getMeme:()=>memeImg,
+    getSrc:()=>img.src,
+    date,shareUrl
+  });
+}
+function bindHomeMemeDialog(opts){
+  const dialog=document.getElementById("home-meme-dialog");
+  const openBtn=document.getElementById("home-meme-open");
+  const closeBtn=document.getElementById("home-meme-close");
+  const dialogImg=document.getElementById("home-meme-dialog-image");
+  if(!dialog||!openBtn||!closeBtn||!dialogImg)return;
+  let trigger=null;
+  const unlock=()=>{
+    document.body.classList.remove("meme-dialog-open");
+    if(trigger&&typeof trigger.focus==="function")trigger.focus();
+  };
+  const close=()=>{
+    if(dialog.open)dialog.close();
+  };
+  openBtn.addEventListener("click",()=>{
+    if(!opts.getMeme()||!opts.getSrc())return;
+    trigger=openBtn;
+    dialogImg.src=opts.getSrc();
+    document.body.classList.add("meme-dialog-open");
+    if(typeof dialog.showModal==="function")dialog.showModal();
+    else dialog.setAttribute("open","");
+    closeBtn.focus();
+  });
+  closeBtn.addEventListener("click",close);
+  dialog.addEventListener("click",e=>{
+    if(e.target===dialog)close();
+  });
+  dialog.addEventListener("close",unlock);
+  dialog.addEventListener("cancel",e=>{
+    e.preventDefault();
+    close();
+  });
+  bindMemeActions({
+    shareBtn:document.getElementById("home-meme-dialog-share"),
+    downloadBtn:document.getElementById("home-meme-dialog-download"),
+    copyBtn:document.getElementById("home-meme-dialog-copy"),
+    feedbackId:"home-meme-dialog-feedback",
+    getMeme:opts.getMeme,date:opts.date,shareUrl:opts.shareUrl
+  });
 }
 
 document.addEventListener("DOMContentLoaded",()=>{

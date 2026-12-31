@@ -59,9 +59,10 @@
 <article class="home-meme" id="home-meme" hidden>
 <p class="home-meme-label"><a href="meme/">Meme of the day</a></p>
 <p class="home-meme-line" id="home-meme-line">Not on the mark scheme. Open anyway.</p>
-<a class="home-meme-frame" href="meme/">
+<button type="button" class="home-meme-frame" id="home-meme-open" aria-haspopup="dialog" aria-controls="home-meme-dialog">
 <img id="home-meme-image" alt="Today’s physics meme" width="640" height="498" loading="lazy" decoding="async">
-</a>
+<span class="home-meme-zoom">Tap to enlarge</span>
+</button>
 <p class="home-meme-actions">
 <button type="button" class="btn" id="home-meme-share" disabled>Share</button>
 <button type="button" class="btn ghost" id="home-meme-download" disabled>Download</button>
@@ -70,6 +71,21 @@
 <p class="meme-feedback" id="home-meme-feedback" hidden></p>
 </article>
 <img src="assets/meme-qr.svg" alt="" width="1" height="1" class="meme-qr-src" id="meme-qr">
+<dialog class="home-meme-dialog" id="home-meme-dialog" aria-labelledby="home-meme-dialog-title">
+<div class="home-meme-dialog-panel">
+<div class="home-meme-dialog-bar">
+<p id="home-meme-dialog-title">Meme of the day</p>
+<button type="button" class="home-meme-close" id="home-meme-close" aria-label="Close enlarged meme">✕</button>
+</div>
+<img id="home-meme-dialog-image" alt="Today’s physics meme, enlarged">
+<p class="home-meme-actions">
+<button type="button" class="btn" id="home-meme-dialog-share">Share</button>
+<button type="button" class="btn ghost" id="home-meme-dialog-download">Download</button>
+<button type="button" class="btn ghost" id="home-meme-dialog-copy">Copy link</button>
+</p>
+<p class="meme-feedback" id="home-meme-dialog-feedback" hidden></p>
+</div>
+</dialog>
 <p class="hub-byline">By Jehanzeb Waqar · MSc Experimental Particle Physics</p>
 <p class="hub-updated">Updated 26 Dec 2026</p>
 <p class="hub-toolbar"><button type="button" data-toggle-all="expand">Expand all</button><span aria-hidden="true">·</span><button type="button" data-toggle-all="collapse">Collapse all</button></p>
