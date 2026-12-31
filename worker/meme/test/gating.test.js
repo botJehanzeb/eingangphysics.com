@@ -25,6 +25,9 @@ function memoryBucket(entries) {
         async text() {
           return typeof value === "string" ? value : new TextDecoder().decode(value);
         },
+        async arrayBuffer() {
+          return bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength);
+        },
       };
     },
   };
@@ -116,6 +119,17 @@ test("past /img is allowed and CORS rejects unknown origins", async () => {
 
   const local = await get("/today", new Date("2026-12-31T12:00:00Z"), "http://127.0.0.1:8765");
   assert.equal(local.headers.get("Access-Control-Allow-Origin"), "http://127.0.0.1:8765");
+});
+
+test("/today.json reports size without leaking keys or future dates", async () => {
+  const res = await get("/today.json", new Date("2026-12-31T12:00:00Z"));
+  const body = await res.text();
+  assert.equal(res.status, 200);
+  assert.equal(body.includes(TODAY_KEY), false);
+  assert.equal(body.includes(TOMORROW_KEY), false);
+  assert.equal(body.includes("2027-01-01"), false);
+  const data = JSON.parse(body);
+  assert.equal(data.date, "2026-12-31");
 });
 
 test("unknown paths cannot list or fetch schedule objects", async () => {

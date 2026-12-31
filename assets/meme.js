@@ -51,6 +51,15 @@ async function fetchTodayMeme(){
   const img=await loadImage(url);
   return {url,img};
 }
+async function fetchTodayMeta(){
+  const res=await fetch(workerBase()+"/today.json",{mode:"cors"});
+  if(!res.ok)throw new Error("unavailable");
+  return res.json();
+}
+function applyMemeAspect(frame,width,height){
+  if(!frame||!width||!height)return;
+  frame.style.aspectRatio=width+" / "+height;
+}
 async function stampCard(memeImg){
   const qrEl=document.getElementById("meme-qr");
   const qr=await loadImage(qrEl.src);
@@ -194,10 +203,14 @@ async function initHomeMeme(){
   placeHomeMeme();
   window.addEventListener("resize",placeHomeMeme);
   const shareUrl=workerBase()+"/share/"+date;
+  const frame=card.querySelector(".home-meme-frame");
   let memeImg=null;
   try{
+    const meta=await fetchTodayMeta();
+    applyMemeAspect(frame,meta.width,meta.height);
     const loaded=await fetchTodayMeme();
     memeImg=loaded.img;
+    applyMemeAspect(frame,loaded.img.naturalWidth,loaded.img.naturalHeight);
     img.src=loaded.url;
     card.hidden=false;
     shareBtn.disabled=false;

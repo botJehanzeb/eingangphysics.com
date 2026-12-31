@@ -5,6 +5,7 @@ import {
   mostRecentOnOrBefore,
   secondsUntilBerlinMidnight,
 } from "./dates.js";
+import { imageSize } from "./image-size.js";
 
 const SITE = "https://eingangphysics.com/meme/";
 const MEME_KEY_RE = /^memes\/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\.webp$/i;
@@ -40,6 +41,9 @@ export async function handleRequest(request, env, now = new Date()) {
     if (url.pathname === "/today") {
       return withCors(await serveToday(env, now, request.method), cors);
     }
+    if (url.pathname === "/today.json") {
+      return withCors(await serveTodayMeta(env, now, request.method), cors);
+    }
     if (url.pathname === "/motivation") {
       return withCors(await serveMotivation(env, now, request.method), cors);
     }
@@ -62,6 +66,26 @@ async function serveToday(env, now, method) {
   const resolved = await resolveForToday(env, today);
   if (!resolved) return serveMotivation(env, now, method);
   return streamImage(env, resolved.key, method, cacheUntilMidnight(now), `meme-${resolved.date}`);
+}
+
+async function serveTodayMeta(env, now, method) {
+  const today = berlinDate(now);
+  const resolved = await resolveForToday(env, today);
+  if (!resolved) return notFound();
+  const obj = await env.MEMES.get(resolved.key);
+  if (!obj) return notFound();
+  const size = imageSize(await obj.arrayBuffer()) || {};
+  const body = JSON.stringify({
+    date: resolved.date,
+    width: size.width || null,
+    height: size.height || null,
+  });
+  const headers = {
+    "Content-Type": "application/json; charset=utf-8",
+    "Cache-Control": cacheUntilMidnight(now),
+  };
+  if (method === "HEAD") return new Response(null, { status: 200, headers });
+  return new Response(body, { status: 200, headers });
 }
 
 async function serveDatedImage(env, now, date, method) {
