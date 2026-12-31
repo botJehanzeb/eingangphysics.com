@@ -36,7 +36,9 @@ const TOPICS=[
  {t:"Magnetic Fields & EM Induction",u:"WPH14",url:"magnetic-fields-em-induction/",k:"magnetic field induction flux generator emf"},
  {t:"Nuclear & Particle Physics Part 1",u:"WPH14",url:"nuclear-particle-physics-part-1/",k:"nuclear particle isotope alpha scattering drift tube pair production"},
  {t:"Nuclear & Particle Physics Part 2",u:"WPH14",url:"nuclear-particle-physics-part-2/",k:"particle hadron lepton meson quark antiquark beta decay conservation"},
- {t:"Free practice packs",u:"Packs",url:"practice-packs/",k:"practice packs pdf free"}
+ {t:"Free practice packs",u:"Packs",url:"practice-packs/",k:"practice packs pdf free"},
+ {t:"Physics worksheets",u:"Worksheets",url:"worksheets/",k:"worksheets practice questions mark scheme"},
+ {t:"Capacitors worksheet",u:"WPH14",url:"worksheets/capacitors/",k:"capacitors worksheet capacitance energy time constant"}
 ];
 function siteRoot(){
   const parts=location.pathname.split("/").filter(Boolean);
