@@ -1,24 +1,33 @@
-// Client-side filters and print for the worksheets prototype.
+// Client-side filters and print for worksheet pages.
 (function () {
   var cards = Array.prototype.slice.call(document.querySelectorAll(".ws-card"));
   if (!cards.length) return;
 
   var difficulty = "all";
   var concepts = [];
+  var total = cards.length;
+
+  function conceptList(card) {
+    return (card.getAttribute("data-concepts") || "").split("|").filter(Boolean);
+  }
 
   function apply() {
     var visible = 0;
+    var marks = 0;
     cards.forEach(function (card) {
       var d = card.getAttribute("data-difficulty") || "";
-      var c = (card.getAttribute("data-concepts") || "").split(/\s+/).filter(Boolean);
+      var c = conceptList(card);
       var okD = difficulty === "all" || d === difficulty;
       var okC = !concepts.length || concepts.some(function (key) { return c.indexOf(key) !== -1; });
       var show = okD && okC;
       card.hidden = !show;
-      if (show) visible += 1;
+      if (show) {
+        visible += 1;
+        marks += parseInt(card.getAttribute("data-marks") || "0", 10) || 0;
+      }
     });
     var count = document.getElementById("ws-count");
-    if (count) count.textContent = visible + " placeholder question" + (visible === 1 ? "" : "s");
+    if (count) count.textContent = "Showing " + visible + " of " + total + " questions · " + marks + " marks";
     var empty = document.getElementById("ws-empty");
     if (empty) empty.hidden = visible !== 0;
   }
@@ -47,7 +56,5 @@
   var printBtn = document.getElementById("ws-print");
   if (printBtn) printBtn.addEventListener("click", function () { window.print(); });
 
-  window.addEventListener("beforeprint", function () {
-    document.querySelectorAll("details.answer-toggle").forEach(function (d) { d.open = true; });
-  });
+  apply();
 })();

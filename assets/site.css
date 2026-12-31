@@ -256,6 +256,16 @@ details.hub-toggle details.hub-toggle{background:#f5f5f7;margin:8px 0}
 .ws-card p{margin:0 0 12px}
 .ws-card .ws-label{font-size:13px;font-weight:600;color:var(--blue);letter-spacing:.03em;margin:0 0 8px}
 .ws-actions{display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin-top:8px}
+.ws-attrib{color:var(--muted);font-size:14.5px;margin:0 0 12px}
+.ws-card{scroll-margin-top:90px}
+.ws-figure{margin:16px 0;padding:14px;background:#fff}
+.ws-figure img{max-width:100%;height:auto}
+.ws-part{margin:0 0 14px}
+.ws-part-label{margin:0 0 6px}
+.ws-part-marks{color:var(--muted);font-weight:500}
+.ws-stem ol.mcq-options,.answer-body ol.mcq-options{margin:8px 0 12px;padding-left:1.6em}
+.ws-card math{font-size:1.05em}
+.answer-body p,.answer-body ul,.answer-body ol{margin:0 0 10px}
 details.answer-toggle{border:1px solid var(--line);border-radius:14px;background:var(--bg);margin:10px 0 8px;padding:0}
 details.answer-toggle summary{cursor:pointer;padding:12px 16px;font-weight:600;color:var(--blue);list-style:none}
 details.answer-toggle summary::-webkit-details-marker{display:none}
@@ -270,9 +280,12 @@ details.answer-toggle .answer-body{padding:12px 16px 6px;border-top:1px solid va
  .ws-card{padding:18px 16px 14px}
 }
 @media print{
- header,footer,.ws-filters,.ws-toolbar,.ws-print,.burger,.btn,nav.crumb{display:none!important}
+ header,footer,.ws-filters,.ws-toolbar,.ws-print,.burger,.btn,nav.crumb,.ws-actions{display:none!important}
  body{background:#fff;color:#000}
- .ws-card{break-inside:avoid;border-color:#ccc;box-shadow:none}
- details.answer-toggle,details.answer-toggle .answer-body{display:block!important}
+ .ws-card{break-inside:auto;border-color:#ccc;box-shadow:none}
+ .ws-figure{break-inside:avoid;page-break-inside:avoid}
+ details.answer-toggle{border-color:#ccc}
+ details.answer-toggle:not([open]) .answer-body{display:none!important}
+ details.answer-toggle[open] .answer-body{display:block!important}
  details.answer-toggle summary{color:#000}
 }
