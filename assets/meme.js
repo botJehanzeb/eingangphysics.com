@@ -1,4 +1,4 @@
-// Daily meme page. Worker URL is a placeholder until the Worker is deployed.
+// Daily meme page and homepage card. Worker URL is a placeholder until the Worker is deployed.
 const MEME_WORKER_URL = "https://meme.eingangphysics.workers.dev";
 const LINES = [
   "Not on the mark scheme. Open anyway.",
@@ -28,8 +28,8 @@ function pickLine(date){
   const n=date.split("-").reduce((sum,part)=>sum+Number(part),0);
   return LINES[n%LINES.length];
 }
-function setFeedback(text){
-  const el=document.getElementById("meme-feedback");
+function setFeedback(id,text){
+  const el=document.getElementById(id);
   if(!el)return;
   el.hidden=!text;
   el.textContent=text||"";
@@ -43,8 +43,17 @@ function loadImage(src){
     img.src=src;
   });
 }
+async function fetchTodayMeme(){
+  const res=await fetch(workerBase()+"/today",{mode:"cors"});
+  if(!res.ok)throw new Error("unavailable");
+  const blob=await res.blob();
+  const url=URL.createObjectURL(blob);
+  const img=await loadImage(url);
+  return {url,img};
+}
 async function stampCard(memeImg){
-  const qr=await loadImage(document.getElementById("meme-qr").src);
+  const qrEl=document.getElementById("meme-qr");
+  const qr=await loadImage(qrEl.src);
   const width=1080,height=1350,bar=168,margin=48;
   const canvas=document.createElement("canvas");
   canvas.width=width;canvas.height=height;
@@ -83,29 +92,76 @@ async function copyText(text){
   area.value=text;document.body.appendChild(area);area.select();
   document.execCommand("copy");area.remove();
 }
-
-document.addEventListener("DOMContentLoaded",async()=>{
+function bindMemeActions(opts){
+  const {shareBtn,downloadBtn,copyBtn,feedbackId,getMeme,date,shareUrl}=opts;
+  copyBtn&&copyBtn.addEventListener("click",async()=>{
+    try{await copyText(shareUrl);setFeedback(feedbackId,"Link copied.");}
+    catch(e){setFeedback(feedbackId,"Copy this link: "+shareUrl);}
+  });
+  downloadBtn&&downloadBtn.addEventListener("click",async()=>{
+    const memeImg=getMeme();
+    if(!memeImg)return;
+    try{
+      const canvas=await stampCard(memeImg);
+      const blob=await canvasBlob(canvas);
+      const a=document.createElement("a");
+      a.href=URL.createObjectURL(blob);
+      a.download="eingang-meme-"+date+".png";
+      a.click();
+      setFeedback(feedbackId,"Stamped card downloaded.");
+    }catch(e){
+      setFeedback(feedbackId,"The stamped card could not be made just now.");
+    }
+  });
+  shareBtn&&shareBtn.addEventListener("click",async()=>{
+    const memeImg=getMeme();
+    if(!memeImg)return;
+    try{
+      const canvas=await stampCard(memeImg);
+      const blob=await canvasBlob(canvas);
+      const file=new File([blob],"eingang-meme-"+date+".png",{type:"image/png"});
+      if(navigator.share&&navigator.canShare&&navigator.canShare({files:[file]})){
+        await navigator.share({files:[file],title:"Meme of the day",text:"Meme of the day · eingangphysics.com",url:shareUrl});
+        setFeedback(feedbackId,"Shared.");
+        return;
+      }
+    }catch(e){
+      if(e&&e.name==="AbortError")return;
+    }
+    try{await copyText(shareUrl);setFeedback(feedbackId,"Share link copied.");}
+    catch(err){setFeedback(feedbackId,"Copy this link: "+shareUrl);}
+  });
+}
+function placeHomeMeme(){
+  const card=document.getElementById("home-meme");
+  const rail=document.querySelector(".hub-rail");
+  const about=document.querySelector(".hub-about");
+  const callout=document.querySelector(".hub-main .hub-callout");
+  if(!card||!rail||!about||!callout)return;
+  if(window.matchMedia("(min-width:1024px)").matches){
+    rail.insertBefore(card,about);
+  }else if(callout.nextElementSibling!==card){
+    callout.after(card);
+  }
+}
+async function initMemePage(){
+  const img=document.getElementById("meme-image");
+  if(!img)return;
   const date=berlinDate();
   const line=document.getElementById("meme-line");
   const dateEl=document.getElementById("meme-date");
-  const img=document.getElementById("meme-image");
   const status=document.getElementById("meme-status");
   const shareBtn=document.getElementById("meme-share");
   const downloadBtn=document.getElementById("meme-download");
   const copyBtn=document.getElementById("meme-copy");
   if(line)line.textContent=pickLine(date);
   if(dateEl)dateEl.textContent="Europe/Berlin · "+date;
-  const base=workerBase();
-  const shareUrl=base+"/share/"+date;
+  const shareUrl=workerBase()+"/share/"+date;
   let memeImg=null;
-
   try{
-    const res=await fetch(base+"/today",{mode:"cors"});
-    if(!res.ok)throw new Error("unavailable");
-    const blob=await res.blob();
-    const url=URL.createObjectURL(blob);
-    memeImg=await loadImage(url);
-    img.src=url;
+    const loaded=await fetchTodayMeme();
+    memeImg=loaded.img;
+    img.src=loaded.url;
     img.hidden=false;
     status.hidden=true;
     shareBtn.disabled=false;
@@ -120,42 +176,45 @@ document.addEventListener("DOMContentLoaded",async()=>{
     downloadBtn.disabled=true;
     copyBtn.disabled=true;
   }
-
-  copyBtn&&copyBtn.addEventListener("click",async()=>{
-    try{await copyText(shareUrl);setFeedback("Link copied.");}
-    catch(e){setFeedback("Copy this link: "+shareUrl);}
+  bindMemeActions({
+    shareBtn,downloadBtn,copyBtn,feedbackId:"meme-feedback",
+    getMeme:()=>memeImg,date,shareUrl
   });
-
-  downloadBtn&&downloadBtn.addEventListener("click",async()=>{
-    if(!memeImg)return;
-    try{
-      const canvas=await stampCard(memeImg);
-      const blob=await canvasBlob(canvas);
-      const a=document.createElement("a");
-      a.href=URL.createObjectURL(blob);
-      a.download="eingang-meme-"+date+".png";
-      a.click();
-      setFeedback("Stamped card downloaded.");
-    }catch(e){
-      setFeedback("The stamped card could not be made just now.");
-    }
+}
+async function initHomeMeme(){
+  const card=document.getElementById("home-meme");
+  if(!card)return;
+  const date=berlinDate();
+  const line=document.getElementById("home-meme-line");
+  const img=document.getElementById("home-meme-image");
+  const shareBtn=document.getElementById("home-meme-share");
+  const downloadBtn=document.getElementById("home-meme-download");
+  const copyBtn=document.getElementById("home-meme-copy");
+  if(line)line.textContent=pickLine(date);
+  placeHomeMeme();
+  window.addEventListener("resize",placeHomeMeme);
+  const shareUrl=workerBase()+"/share/"+date;
+  let memeImg=null;
+  try{
+    const loaded=await fetchTodayMeme();
+    memeImg=loaded.img;
+    img.src=loaded.url;
+    card.hidden=false;
+    shareBtn.disabled=false;
+    downloadBtn.disabled=false;
+    copyBtn.disabled=false;
+    placeHomeMeme();
+  }catch(e){
+    card.hidden=true;
+    img.removeAttribute("src");
+  }
+  bindMemeActions({
+    shareBtn,downloadBtn,copyBtn,feedbackId:"home-meme-feedback",
+    getMeme:()=>memeImg,date,shareUrl
   });
+}
 
-  shareBtn&&shareBtn.addEventListener("click",async()=>{
-    if(!memeImg)return;
-    try{
-      const canvas=await stampCard(memeImg);
-      const blob=await canvasBlob(canvas);
-      const file=new File([blob],"eingang-meme-"+date+".png",{type:"image/png"});
-      if(navigator.share&&navigator.canShare&&navigator.canShare({files:[file]})){
-        await navigator.share({files:[file],title:"Meme of the day",text:"Meme of the day · eingangphysics.com",url:shareUrl});
-        setFeedback("Shared.");
-        return;
-      }
-    }catch(e){
-      if(e&&e.name==="AbortError")return;
-    }
-    try{await copyText(shareUrl);setFeedback("Share link copied.");}
-    catch(err){setFeedback("Copy this link: "+shareUrl);}
-  });
+document.addEventListener("DOMContentLoaded",()=>{
+  initMemePage();
+  initHomeMeme();
 });
