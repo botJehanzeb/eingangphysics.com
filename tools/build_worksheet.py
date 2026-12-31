@@ -302,6 +302,7 @@ def build(topic_key, bundle_override=None):
 <link rel="stylesheet" href="../../assets/site.css">
 <script defer src="../../assets/site.js"></script>
 <script defer src="../../assets/worksheets.js"></script>
+<script defer src="../../assets/meme.js"></script>
 <script type="application/ld+json">{{"@context":"https://schema.org","@graph":[{{"@type":"Organization","@id":"https://eingangphysics.com/#organization","name":"Eingang Physics","url":"https://eingangphysics.com/","logo":"https://eingangphysics.com/favicon.svg","sameAs":["https://www.youtube.com/@eingang_physics","https://www.instagram.com/eingang_physics/"]}},{{"@type":"WebSite","@id":"https://eingangphysics.com/#website","name":"Eingang Physics","url":"https://eingangphysics.com/","publisher":{{"@id":"https://eingangphysics.com/#organization"}}}},{{"@type":["WebPage","LearningResource"],"name":"{topic["page_name"]}","description":"{desc}","url":"{canonical}","educationalLevel":"A Level","learningResourceType":"Practice questions","isPartOf":{{"@id":"https://eingangphysics.com/#website"}},"author":{{"@type":"Person","name":"Jehanzeb Waqar","url":"https://jehanzebwaqar.com"}},"provider":{{"@id":"https://eingangphysics.com/#organization"}}}},{{"@type":"BreadcrumbList","itemListElement":[{{"@type":"ListItem","position":1,"name":"Home","item":"https://eingangphysics.com/"}},{{"@type":"ListItem","position":2,"name":"Worksheets","item":"https://eingangphysics.com/worksheets/"}},{{"@type":"ListItem","position":3,"name":"{topic["crumb"].replace("&amp;", "&")}","item":"{canonical}"}}]}}]}}</script>
 </head>
 <body class="page-apple">
@@ -342,6 +343,10 @@ def build(topic_key, bundle_override=None):
 <p class="ws-video-text">{escape(topic["video_text"])}</p>
 <a class="btn" href="{topic["walkthrough_href"]}">Watch now</a>
 </div>
+</article>
+<article class="ws-meme-card meme-gated" hidden>
+<p class="ws-video-label">Meme of the day</p>
+<a href="../../meme/">Open today’s meme →</a>
 </article>
 
 <div class="ws-toolbar">

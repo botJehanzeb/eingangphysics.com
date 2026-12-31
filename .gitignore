@@ -1,0 +1,6 @@
+worker/meme/node_modules/
+worker/meme/.wrangler/
+tools/meme/out/
+tools/meme/__pycache__/
+*.pyc
+.DS_Store
