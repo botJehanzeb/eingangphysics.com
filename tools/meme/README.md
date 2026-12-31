@@ -2,6 +2,10 @@
 
 These scripts prepare images for the private R2 bucket used by `worker/meme`. Real memes stay out of the static site.
 
+## TODO: after the Worker is live
+
+`/meme/` is currently `noindex` and omitted from `sitemap.xml` because the Worker is not deployed yet. When the Worker is live, remove the noindex tag from `meme/index.html` and add `https://eingangphysics.com/meme/` back to `sitemap.xml`.
+
 ## Upload
 
 ```bash

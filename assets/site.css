@@ -350,6 +350,7 @@ details.answer-toggle .answer-body{padding:12px 16px 6px;border-top:1px solid va
 }
 
 /* Meme of the day */
+.meme-gated{display:none!important}
 .meme-page .meme-frame{margin:0 0 18px;padding:18px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);text-align:center}
 .meme-page .meme-frame img{display:block;max-width:min(100%,640px);height:auto;margin:0 auto}
 .meme-page .meme-frame img[hidden]{display:none}

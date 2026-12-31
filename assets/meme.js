@@ -56,6 +56,28 @@ async function fetchTodayMeta(){
   if(!res.ok)throw new Error("unavailable");
   return res.json();
 }
+function revealMemeGates(){
+  document.querySelectorAll(".meme-gated").forEach(el=>{
+    el.hidden=false;
+    el.classList.remove("meme-gated");
+  });
+}
+let memeReadyPromise=null;
+function ensureMemeReady(){
+  if(!memeReadyPromise){
+    memeReadyPromise=(async()=>{
+      try{
+        const meta=await fetchTodayMeta();
+        if(!meta||!meta.date)return null;
+        revealMemeGates();
+        return meta;
+      }catch(e){
+        return null;
+      }
+    })();
+  }
+  return memeReadyPromise;
+}
 function applyMemeAspect(frame,width,height){
   if(!frame||!width||!height)return;
   frame.style.aspectRatio=width+" / "+height;
@@ -166,19 +188,27 @@ async function initMemePage(){
   if(line)line.textContent=pickLine(date);
   if(dateEl)dateEl.textContent="Europe/Berlin · "+date;
   const shareUrl=workerBase()+"/share/"+date;
+  const card=document.getElementById("meme-card");
+  const actions=document.getElementById("meme-actions");
+  const unavailable=document.getElementById("meme-unavailable");
   let memeImg=null;
   try{
+    const meta=await ensureMemeReady();
+    if(!meta)throw new Error("unavailable");
     const loaded=await fetchTodayMeme();
     memeImg=loaded.img;
     img.src=loaded.url;
     img.hidden=false;
-    status.hidden=true;
+    if(status)status.hidden=true;
+    if(card)card.hidden=false;
+    if(actions)actions.hidden=false;
     shareBtn.disabled=false;
     downloadBtn.disabled=false;
     copyBtn.disabled=false;
   }catch(e){
-    status.hidden=false;
-    status.textContent="Today’s meme is taking a short break. Try again in a moment.";
+    if(card)card.hidden=true;
+    if(actions)actions.hidden=true;
+    if(unavailable)unavailable.hidden=false;
     img.removeAttribute("src");
     img.hidden=true;
     shareBtn.disabled=true;
@@ -206,7 +236,8 @@ async function initHomeMeme(){
   const frame=card.querySelector(".home-meme-frame");
   let memeImg=null;
   try{
-    const meta=await fetchTodayMeta();
+    const meta=await ensureMemeReady();
+    if(!meta)throw new Error("unavailable");
     applyMemeAspect(frame,meta.width,meta.height);
     const loaded=await fetchTodayMeme();
     memeImg=loaded.img;
@@ -273,6 +304,7 @@ function bindHomeMemeDialog(opts){
 }
 
 document.addEventListener("DOMContentLoaded",()=>{
+  ensureMemeReady();
   initMemePage();
   initHomeMeme();
 });
